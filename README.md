@@ -90,6 +90,7 @@ index=zeek sourcetype=conn | stats sum(orig_bytes) as sent by id.orig_h, id.resp
 
 | القضية | الموضوع | المستوى | الأدلة |
 | --- | --- | --- | --- |
+| [11](cases/case-11/README.md) 🆕 | رسالة من المدير (10 دقائق) | مبتدئ | Email |
 | [01](cases/case-01/README.md) | مسح الأثر | مبتدئ | Security |
 | [02](cases/case-02/README.md) | تخمين كلمات المرور | مبتدئ | Security (DC) |
 | [03](cases/case-03/README.md) | تنفيذ عن بُعد | متوسط | Sysmon |
@@ -100,7 +101,6 @@ index=zeek sourcetype=conn | stats sum(orig_bytes) as sent by id.orig_h, id.resp
 | [08](cases/case-08/README.md) | سرقة كلمة المرور | مبتدئ | Email |
 | [09](cases/case-09/README.md) | فاتورة متأخرة | متوسط | Email |
 | [10](cases/case-10/README.md) | بلاغ من موظف | مبتدئ | Email |
-| [11](cases/case-11/README.md) 🆕 | رسالة من المدير (10 دقائق) | مبتدئ | Email |
 
 ## مخرجات كل قضية
 

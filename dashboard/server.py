@@ -198,8 +198,32 @@ def case_data(name):
     meta["emails"] = [parse_email(os.path.join(CASES, name, "evidence", f))
                       for f in meta["evidence"] if f.lower().endswith(EMAIL_EXT)]
     meta["notes"] = load_notes(name)
+    meta["checkable"] = [int(k) for k in load_key(name) if k.isdigit()]
     meta["iocs"] = extract_iocs(meta)
     return meta
+
+
+def norm_text(t):
+    t = re.sub(r"[\u064b-\u0652\u0640]", "", str(t).lower())
+    return t.translate(str.maketrans("أإآىة", "ااايه")) + " "
+
+
+def load_key(name):
+    try:
+        return json.load(open(os.path.join(CASES, name, "answers.json"), encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+def check_answer(name, q, answer):
+    spec = load_key(name).get(str(q))
+    if not spec:
+        return {"error": "no key"}
+    text = norm_text(answer)
+    missing = [g["label"] for g in spec["groups"] if not any(norm_text(a).strip() in text for a in g["any"])]
+    need = spec.get("min", len(spec["groups"]))
+    done = len(spec["groups"]) - len(missing)
+    return {"correct": done >= need, "missing": [] if done >= need else missing}
 
 
 class LinkParser(html.parser.HTMLParser):
@@ -524,6 +548,12 @@ class Handler(SimpleHTTPRequestHandler):
                     f.write(chunk)
                     left -= len(chunk)
             return self.send_json({"ok": True, "file": fn})
+        if url.path == "/api/check":
+            try:
+                body = json.loads(self.read_body(64 * 1024) or b"{}")
+                return self.send_json(check_answer(name, int(body.get("q")), body.get("answer", "")))
+            except (ValueError, TypeError):
+                return self.send_json({"error": "bad request"}, 400)
         if url.path == "/api/run":
             return self.send_json(run_analysis(name))
         if url.path == "/api/notes":
