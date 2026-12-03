@@ -12,6 +12,7 @@ import os
 import re
 import shutil
 import subprocess
+import threading
 import sys
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse, parse_qs
@@ -20,6 +21,39 @@ csv.field_size_limit(sys.maxsize)
 HERE = os.path.dirname(os.path.abspath(__file__))
 LAB = os.path.dirname(HERE)
 CASES = os.path.join(LAB, "cases")
+CHILDREN = set()
+CHILDREN_LOCK = threading.Lock()
+
+
+def run_cmd(args, **kw):
+    proc = subprocess.Popen(args, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, **kw)
+    with CHILDREN_LOCK:
+        CHILDREN.add(proc)
+    try:
+        out, err = proc.communicate()
+    finally:
+        with CHILDREN_LOCK:
+            CHILDREN.discard(proc)
+    return subprocess.CompletedProcess(args, proc.returncode, out, err)
+
+
+def stop_all():
+    with CHILDREN_LOCK:
+        procs = list(CHILDREN)
+    for proc in procs:
+        try:
+            proc.kill()
+        except OSError:
+            pass
+    try:
+        ids = subprocess.run(["docker", "ps", "-q", "--filter", "ancestor=zeek/zeek:latest"],
+                             capture_output=True, text=True, timeout=10).stdout.split()
+        if ids:
+            subprocess.run(["docker", "kill", *ids], capture_output=True, timeout=20)
+    except (OSError, subprocess.SubprocessError):
+        pass
+
+
 PORT = int(os.environ.get("PORT", "8000"))
 BUILTIN = {f"case-{i:02d}" for i in range(1, 12)}
 EVTX_EXT = (".evtx",)
@@ -344,8 +378,8 @@ def flatten(obj, prefix="", out=None):
 
 def raw_events(name):
     ev_dir = os.path.join(CASES, name, "evidence")
-    p = subprocess.run(["chainsaw", "dump", ev_dir, "--jsonl", "-q", "--skip-errors", "--extension", "evtx"],
-                       capture_output=True, text=True)
+    p = run_cmd(["chainsaw", "dump", ev_dir, "--jsonl", "-q", "--skip-errors", "--extension", "evtx"],
+                       )
     events, truncated = [], False
     for line in p.stdout.splitlines():
         if len(events) >= MAX_RAW:
@@ -378,7 +412,7 @@ def run_analysis(name):
     ok = True
     res = os.path.join(case_dir, "results")
     if meta["has_evtx"]:
-        p = subprocess.run([os.path.join(LAB, "bin", "hunt"), case_dir], cwd=LAB, capture_output=True, text=True)
+        p = run_cmd([os.path.join(LAB, "bin", "hunt"), case_dir], cwd=LAB)
         ok &= p.returncode == 0
         out.append(p.stdout + p.stderr)
     if meta["has_pcap"]:
@@ -386,8 +420,8 @@ def run_analysis(name):
         for f in meta["evidence"]:
             if f.lower().endswith(PCAP_EXT):
                 dest = os.path.join(res, "zeek", os.path.splitext(f)[0])
-                p = subprocess.run([os.path.join(LAB, "bin", "zeek-run"), os.path.join(case_dir, "evidence", f), dest],
-                                   cwd=LAB, capture_output=True, text=True)
+                p = run_cmd([os.path.join(LAB, "bin", "zeek-run"), os.path.join(case_dir, "evidence", f), dest],
+                                   cwd=LAB)
                 ok &= p.returncode == 0
                 out.append(p.stdout + p.stderr)
     return {"ok": ok, "output": "\n".join(out)[-4000:]}
@@ -466,6 +500,11 @@ class Handler(SimpleHTTPRequestHandler):
             with open(os.path.join(CASES, cid, "case.json"), "w", encoding="utf-8") as f:
                 json.dump(info, f, ensure_ascii=False, indent=2)
             return self.send_json({"id": cid})
+        if url.path == "/api/stop":
+            stop_all()
+            self.send_json({"ok": True})
+            threading.Thread(target=self.server.shutdown, daemon=True).start()
+            return
         if not self.valid_case(name):
             return self.send_json({"error": "not found"}, 404)
         if url.path == "/api/upload":

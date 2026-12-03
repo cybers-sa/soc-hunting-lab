@@ -68,6 +68,8 @@ main{overflow:auto;min-width:0}
 .actions{display:flex;gap:8px}
 .btn{background:var(--accent);color:#04161a;border:0;border-radius:8px;padding:8px 16px;font-weight:600}
 .btn.ghost{background:var(--panel);color:var(--text);border:1px solid var(--line)}
+.stop-btn{margin:0 0 10px;background:none;color:var(--critical);border:1px solid #4a2326;border-radius:8px;padding:8px 12px;font-weight:600;width:100%}
+.stop-btn:hover{background:#2a1214}
 .btn.danger{background:none;color:var(--critical);border:1px solid #4a2326}
 .btn:disabled{opacity:.6;cursor:wait}
 .tabs{display:flex;gap:4px;margin-top:14px;overflow-x:auto}
@@ -151,6 +153,7 @@ textarea:focus,input:focus,select:focus{outline:1px solid var(--accent);border-c
     <div class="brand"><b>SOC Hunting Lab</b><span>Threat Hunting Dashboard</span></div>
     <button class="new-btn" id="newCase">+ New Case</button>
     <button class="learn-btn" id="learn">Learn <span class="new-tag" id="learnTag" hidden>Start here</span></button>
+    <button class="stop-btn" id="stopAll">■ Stop</button>
     <div class="cases" id="cases"></div>
     <div class="foot">
       <a class="who" href="https://cybers-sa.com" target="_blank" rel="noopener"><img src="logo.jpg" alt="Cybers_SA"><div><b>Cybers_SA</b><span>@Cybers_SA</span></div></a>
@@ -910,6 +913,12 @@ function openNewCase(){
 $("#newCase").onclick = openNewCase;
 $("#learn").onclick = showLearn;
 loadCases();
+
+$("#stopAll").onclick = async () => {
+  if (!confirm("Stop the dashboard and all running analysis?")) return;
+  try { await fetch("/api/stop", {method: "POST"}); } catch (e) {}
+  document.body.innerHTML = '<div style="display:flex;height:100vh;align-items:center;justify-content:center;flex-direction:column;gap:8px;font-family:system-ui;color:#c9d1d9;background:#0d1117"><h2>Dashboard stopped</h2><p>To start it again run: <code>bash bin/dashboard</code></p></div>';
+};
 </script>
 </body>
 </html>
