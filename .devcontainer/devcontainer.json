@@ -10,7 +10,7 @@
     "storage": "32gb"
   },
   "postCreateCommand": "bash setup.sh",
-  "postAttachCommand": "bash bin/dashboard && cat bin/welcome.txt",
+  "postAttachCommand": "(git pull --ff-only -q || true) && bash bin/dashboard && cat bin/welcome.txt",
   "customizations": {
     "vscode": {
       "extensions": [
