@@ -130,5 +130,33 @@
   "_ticket": {
     "ar": "على وحدة التحكم بالدومين ظهر أمر استطلاع يعمل بأعلى صلاحية دون أي تسجيل دخول لمستخدم.",
     "en": "On the domain controller a reconnaissance command ran with the highest privilege without any user logon."
+  },
+  "_report": {
+    "summary": {
+      "ar": "على الجهاز DC1.insecurebank.local شُغّل osk.exe (وهو في الحقيقة معالج الأوامر) من Utilman.exe بصلاحية SYSTEM بتاريخ 2019-05-16 الساعة 16:08 UTC، ثم نُفّذ whoami. هذا باب خلفي عبر ميزات الوصول (Accessibility Features). القرار: إيجابي حقيقي.",
+      "en": "On DC1.insecurebank.local, osk.exe (actually the command processor) was launched from Utilman.exe as SYSTEM on 2019-05-16 at 16:08 UTC, followed by whoami. This is an Accessibility Features backdoor. Verdict: True Positive."
+    },
+    "assets": {
+      "ar": "الجهاز: DC1.insecurebank.local\nالحساب: NT AUTHORITY\\SYSTEM",
+      "en": "Host: DC1.insecurebank.local\nAccount: NT AUTHORITY\\SYSTEM"
+    },
+    "timeline": {
+      "ar": "2019-05-16 16:08:34 UTC - Utilman.exe يشغّل osk.exe (يحمل وصف cmd) بصلاحية SYSTEM\n2019-05-16 16:08:40 UTC - osk.exe يشغّل whoami",
+      "en": "2019-05-16 16:08:34 UTC - Utilman.exe launches osk.exe (described as cmd) as SYSTEM\n2019-05-16 16:08:40 UTC - osk.exe launches whoami"
+    },
+    "mitre": {
+      "ar": "T1546.008 - Event Triggered Execution: Accessibility Features",
+      "en": "T1546.008 - Event Triggered Execution: Accessibility Features"
+    },
+    "iocs": {
+      "ar": "DC1.insecurebank.local\nC:\\Windows\\System32\\osk.exe (معالج أوامر مستبدل)\nUtilman.exe",
+      "en": "DC1.insecurebank.local\nC:\\Windows\\System32\\osk.exe (replaced command processor)\nUtilman.exe"
+    },
+    "recommendations": {
+      "ar": "1) استعادة osk.exe الأصلي والتحقق من سلامة ملفات النظام\n2) تقييد الوصول إلى سجل Image File Execution Options\n3) تفعيل كشف على تشغيل cmd من osk.exe أو Utilman.exe",
+      "en": "1) Restore the original osk.exe and verify system file integrity\n2) Restrict access to Image File Execution Options\n3) Detect cmd launched from osk.exe or Utilman.exe"
+    },
+    "decision": "True Positive",
+    "severity": "Critical"
   }
 }

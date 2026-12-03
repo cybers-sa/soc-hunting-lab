@@ -248,6 +248,15 @@ def check_answer(name, q, answer, attempt=1):
     return {"correct": ok, "hint": hints[min(max(attempt, 1), len(hints)) - 1] if hints and not ok else None}
 
 
+def build_draft(name, answers):
+    key = load_key(name)
+    rep = key.get("_report")
+    qs = [k for k in key if k.isdigit()]
+    if not rep or not all(check_answer(name, int(q), answers.get("q" + q, ""))["correct"] for q in qs):
+        return {"error": "Answer all questions correctly first"}
+    return {"fields": rep}
+
+
 class LinkParser(html.parser.HTMLParser):
     def __init__(self):
         super().__init__()
@@ -581,6 +590,13 @@ class Handler(SimpleHTTPRequestHandler):
                 return self.send_json(check_answer(name, int(body.get("q")), body.get("answer", ""), int(body.get("attempt", 1))))
             except (ValueError, TypeError):
                 return self.send_json({"error": "bad request"}, 400)
+        if url.path == "/api/draft":
+            try:
+                body = json.loads(self.read_body(256 * 1024) or b"{}")
+                r = build_draft(name, body.get("answers") or {})
+            except (ValueError, TypeError):
+                return self.send_json({"error": "bad request"}, 400)
+            return self.send_json(r, 400 if "error" in r else 200)
         if url.path == "/api/run":
             return self.send_json(run_analysis(name))
         if url.path == "/api/notes":

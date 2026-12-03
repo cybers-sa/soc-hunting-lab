@@ -127,5 +127,33 @@
   "_ticket": {
     "ar": "لاحظ فريق المراقبة أن سجلات الأمان في جهاز مستخدم بدأت فجأة من وقت متأخر. المطلوب معرفة ما حدث.",
     "en": "The monitoring team noticed the Security log on a user's machine suddenly starts at a late time. Find out what happened."
+  },
+  "_report": {
+    "summary": {
+      "ar": "تم مسح سجل الأمان على الجهاز PC01.example.corp بواسطة الحساب user01 بتاريخ 2019-03-19 الساعة 23:35 بتوقيت UTC (الحدث 1102). القرار: إيجابي حقيقي، لأن مسح السجلات يخفي أثر نشاط سابق.",
+      "en": "The Security log on PC01.example.corp was cleared by account user01 on 2019-03-19 at 23:35 UTC (Event 1102). Verdict: True Positive, because clearing logs hides earlier activity."
+    },
+    "assets": {
+      "ar": "الجهاز: PC01.example.corp\nالحساب: EXAMPLE\\user01",
+      "en": "Host: PC01.example.corp\nAccount: EXAMPLE\\user01"
+    },
+    "timeline": {
+      "ar": "2019-03-19 23:35:07 UTC - الحساب user01 يمسح سجل الأمان (Event 1102)",
+      "en": "2019-03-19 23:35:07 UTC - account user01 clears the Security log (Event 1102)"
+    },
+    "mitre": {
+      "ar": "T1070.001 - Indicator Removal: Clear Windows Event Logs",
+      "en": "T1070.001 - Indicator Removal: Clear Windows Event Logs"
+    },
+    "iocs": {
+      "ar": "PC01.example.corp\nuser01\nEvent ID 1102",
+      "en": "PC01.example.corp\nuser01\nEvent ID 1102"
+    },
+    "recommendations": {
+      "ar": "1) مراجعة سبب مسح السجل مع صاحب الحساب user01\n2) البحث عن نشاط سابق للمسح من مصادر أخرى (SIEM وEDR)\n3) تفعيل تنبيه على الحدث 1102 وإرسال السجلات لخادم مركزي",
+      "en": "1) Ask the owner of user01 why the log was cleared\n2) Look for earlier activity in other sources (SIEM, EDR)\n3) Alert on Event 1102 and forward logs to a central server"
+    },
+    "decision": "True Positive",
+    "severity": "High"
   }
 }

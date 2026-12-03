@@ -177,5 +177,33 @@
   "_ticket": {
     "ar": "سجّلت وحدة التحكم بالدومين طلبات وصول خاصة إلى كائن الدومين صادرة من حساب وليس من وحدة تحكم أخرى.",
     "en": "The domain controller logged special access requests to the domain object coming from an account, not from another domain controller."
+  },
+  "_report": {
+    "summary": {
+      "ar": "سجّلت وحدة التحكم DC1.insecurebank.local الحدث 4662 بطلبات النسخ المتماثل للدليل من الحساب Administrator بتاريخ 2019-05-08 الساعة 02:10 UTC. هذا هجوم DCSync (أداة Mimikatz) لسرقة كلمات مرور الدومين. القرار: إيجابي حقيقي.",
+      "en": "The domain controller DC1.insecurebank.local logged Event 4662 with directory replication requests from account Administrator on 2019-05-08 at 02:10 UTC. This is a DCSync attack (Mimikatz) to steal domain password hashes. Verdict: True Positive."
+    },
+    "assets": {
+      "ar": "الجهاز: DC1.insecurebank.local\nالحساب: insecurebank\\Administrator",
+      "en": "Host: DC1.insecurebank.local\nAccount: insecurebank\\Administrator"
+    },
+    "timeline": {
+      "ar": "2019-05-08 02:10:43 UTC - طلب صلاحيات النسخ المتماثل (1131f6aa و1131f6ad) من الحساب Administrator (4662)",
+      "en": "2019-05-08 02:10:43 UTC - replication rights requested (1131f6aa and 1131f6ad) by account Administrator (4662)"
+    },
+    "mitre": {
+      "ar": "T1003.006 - OS Credential Dumping: DCSync",
+      "en": "T1003.006 - OS Credential Dumping: DCSync"
+    },
+    "iocs": {
+      "ar": "DC1.insecurebank.local\ninsecurebank\\Administrator\nGUID 1131f6aa-9c07-11d1-f79f-00c04fc2dcd2\nGUID 1131f6ad-9c07-11d1-f79f-00c04fc2dcd2",
+      "en": "DC1.insecurebank.local\ninsecurebank\\Administrator\nGUID 1131f6aa-9c07-11d1-f79f-00c04fc2dcd2\nGUID 1131f6ad-9c07-11d1-f79f-00c04fc2dcd2"
+    },
+    "recommendations": {
+      "ar": "1) افتراض اختراق الدومين وتغيير كلمة مرور krbtgt مرتين\n2) إعادة تعيين كلمات مرور الحسابات الإدارية\n3) مراجعة من يملك صلاحيات النسخ المتماثل\n4) تنبيه على 4662 من غير وحدات التحكم",
+      "en": "1) Assume domain compromise and reset krbtgt twice\n2) Reset administrative account passwords\n3) Review who holds replication rights\n4) Alert on 4662 from non-domain-controller accounts"
+    },
+    "decision": "True Positive",
+    "severity": "Critical"
   }
 }

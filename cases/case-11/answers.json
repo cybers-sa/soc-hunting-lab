@@ -171,5 +171,33 @@
   "_ticket": {
     "ar": "استلمت موظفة في المالية إيميلًا من المدير التنفيذي يطلب بطاقات هدايا بشكل عاجل. أبلغت الأمن قبل التنفيذ.",
     "en": "A finance employee received an email from the CEO urgently asking for gift cards. She reported it before acting."
+  },
+  "_report": {
+    "summary": {
+      "ar": "تلقت موظفة في قسم المالية بريدًا ينتحل شخصية المدير التنفيذي من khalid.alharbi@contoso.com يطلب شراء بطاقات هدايا بشكل عاجل وإرسال أكوادها. عنوان الرد khalid.ceo.contoso@gmail.com خارجي، وDMARC فاشل. القرار: إيجابي حقيقي.",
+      "en": "A finance employee received an email impersonating the CEO from khalid.alharbi@contoso.com asking urgently for gift cards and their codes. The Reply-To khalid.ceo.contoso@gmail.com is external and DMARC failed. Verdict: True Positive."
+    },
+    "assets": {
+      "ar": "المستلمة: maha.alqahtani@contoso.com (قسم المالية)",
+      "en": "Recipient: maha.alqahtani@contoso.com (Finance)"
+    },
+    "timeline": {
+      "ar": "2026-12-03 - استلام البريد من الخادم 198.51.100.77\n2026-12-03 - إبلاغ الموظفة فريق الأمن قبل تنفيذ الطلب",
+      "en": "2026-12-03 - email received from server 198.51.100.77\n2026-12-03 - the employee reports to security before acting"
+    },
+    "mitre": {
+      "ar": "T1566 - Phishing\nT1656 - Impersonation",
+      "en": "T1566 - Phishing\nT1656 - Impersonation"
+    },
+    "iocs": {
+      "ar": "khalid.alharbi@contoso.com\nkhalid.ceo.contoso@gmail.com\n198.51.100.77",
+      "en": "khalid.alharbi@contoso.com\nkhalid.ceo.contoso@gmail.com\n198.51.100.77"
+    },
+    "recommendations": {
+      "ar": "1) عدم الرد أو الشراء\n2) حظر المرسل المنتحل وعنوان Reply-To والعنوان 198.51.100.77\n3) حذف الرسالة من صناديق البريد\n4) التحقق من المدير عبر قناة أخرى قبل أي طلب مالي",
+      "en": "1) Do not reply or buy\n2) Block the spoofed sender, the Reply-To address and 198.51.100.77\n3) Delete the message from mailboxes\n4) Verify with the CEO through another channel before any financial request"
+    },
+    "decision": "True Positive",
+    "severity": "High"
   }
 }

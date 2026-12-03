@@ -255,6 +255,8 @@ const TXT = {
  naS2:{ar:"02 · الصيد",en:"02 · HUNT"}, naS2d:{ar:"راجع التنبيهات والأحداث الخام لمعرفة ما حدث.",en:"Review alerts, detections and raw events to find what happened."},
  naS3:{ar:"03 · الأسئلة والتقرير",en:"03 · QUESTIONS AND REPORT"}, naS3d:{ar:"أجب عن الأسئلة من لوحة «أسئلة القضية» ثم اكتب تقريرك.",en:"Answer the questions in the Case questions panel, then write your report."},
  analyze:{ar:"تحليل الأدلة",en:"Analyze Evidence"}, reanalyze:{ar:"إعادة التحليل",en:"Re-analyze"},
+ draftBtn:{ar:"✨ عبّئ المسودة من إجاباتي",en:"✨ Fill the draft from my answers"}, draftHint:{ar:"تعبئ الخانات الفاضية فقط، وتقدر تعدّل كل شيء.",en:"Fills empty fields only. You can edit everything."},
+ draftNeed:{ar:"أجب عن جميع الأسئلة بشكل صحيح أولًا",en:"Answer all questions correctly first"}, draftDone:{ar:"تمت التعبئة. راجع كل خانة وعدّل ما يلزم.",en:"Draft filled. Review each field and edit as needed."},
  rTitle:{ar:"تقرير الحادثة",en:"Incident Report"}, rDate:{ar:"التاريخ",en:"Date"}, rQs:{ar:"أسئلة القضية",en:"Case questions"}, rReviewed:{ar:"المؤشرات المراجَعة",en:"Reviewed indicators"},
 };
 const tr = k => (TXT[k] || {})[LANG] || (TXT[k] || {}).en || k;
@@ -753,6 +755,7 @@ function renderInvestigation(c, d){
     <div class="card guide" dir="auto"><details ${(notes.summary||"").trim() ? "" : "open"}><summary>${tr("guideTitle")}</summary>
       <p>${tr("guideIntro")}</p>
       <ul>${REPORT.map(k => `<li><b>${esc(pick(REPORT_I18N[k].l))}:</b> ${esc(pick(REPORT_I18N[k].h))}</li>`).join("")}</ul></details></div>
+    ${(d.qlist||[]).length ? `<div class="card next" dir="auto"><div><b>${tr("draftBtn")}</b><br><span class="count">${tr("draftHint")}</span><br><span class="count" id="draftMsg"></span></div><button class="btn" id="draftBtn">${tr("draftBtn")}</button></div>` : ""}
     <div class="section-title">${tr("triage")}</div>
     <div class="grid two">
       <div class="field"><label>${tr("decision")}<small>${tr("decisionHint")}</small></label><select class="select" data-k="decision" style="width:100%">${opt(DECISIONS, notes.decision||"", DEC_AR)}</select></div>
@@ -762,6 +765,13 @@ function renderInvestigation(c, d){
     <div class="grid">${REPORT.map(k=>`<div class="field"><label>${esc(pick(REPORT_I18N[k].l))}<small>${esc(pick(REPORT_I18N[k].h))}</small></label>
       <textarea data-k="${k}" dir="auto" placeholder="${esc(pick(REPORT_I18N[k].p))}" style="min-height:${k==="timeline"||k==="summary"?120:84}px">${esc(notes[k]||"")}</textarea></div>`).join("")}</div>
     <div class="toolbar mt"><button class="btn" id="dl">${tr("download")}</button><span class="save" id="saved">${Object.keys(notes).length ? tr("saved") : tr("autoSaved")}</span></div>`;
+  if ($("#draftBtn")) $("#draftBtn").onclick = async () => {
+    try {
+      const r = await api(`/api/draft?id=${d.id}`, {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({answers: notes})});
+      for (const [k,v] of Object.entries(r.fields)) { const val = pick(v); if (!(notes[k]||"").trim()) notes[k] = val; }
+      saveNotes(d); renderInvestigation(c, d); const m = $("#draftMsg"); if (m) m.textContent = tr("draftDone");
+    } catch(e){ $("#draftMsg").textContent = tr("draftNeed"); }
+  };
   c.querySelectorAll("textarea,select").forEach(el => el[el.tagName === "SELECT" ? "onchange" : "oninput"] = () => { notes[el.dataset.k] = el.value; saveNotes(d); });
   $("#dl").onclick = () => {
     const L = [`# ${tr("rTitle")}: ${d.id.toUpperCase()} ${caseTitle(d)}`, "", `- ${tr("evidence")}: ${d.evidence.join(", ")}`, `- ${tr("rDate")}: ${new Date().toISOString().slice(0,10)}`,

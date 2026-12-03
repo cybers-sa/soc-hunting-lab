@@ -178,5 +178,33 @@
   "_ticket": {
     "ar": "ظهرت على جهاز موظف أوامر استطلاع لم يكتبها، وأداة EDR تشير إلى سلسلة عمليات غير معتادة.",
     "en": "Reconnaissance commands the employee never typed appeared on their machine, and the EDR flags an unusual process chain."
+  },
+  "_report": {
+    "summary": {
+      "ar": "نُفّذ أمر الاستطلاع whoami /all على الجهاز IEWIN7 بحساب IEWIN7\\IEUser عبر العملية WmiPrvSE.exe بتاريخ 2019-04-30 الساعة 20:32 UTC، ومخرجاته كُتبت إلى مشاركة ADMIN$. الأسلوب يطابق أداة Impacket wmiexec. القرار: إيجابي حقيقي.",
+      "en": "The reconnaissance command whoami /all ran on IEWIN7 as IEWIN7\\IEUser through WmiPrvSE.exe on 2019-04-30 at 20:32 UTC, with output written to the ADMIN$ share. The pattern matches Impacket wmiexec. Verdict: True Positive."
+    },
+    "assets": {
+      "ar": "الجهاز: IEWIN7\nالحساب: IEWIN7\\IEUser",
+      "en": "Host: IEWIN7\nAccount: IEWIN7\\IEUser"
+    },
+    "timeline": {
+      "ar": "2019-04-30 20:32:51 UTC - WmiPrvSE.exe يشغّل cmd.exe\n2019-04-30 20:32:51 UTC - تنفيذ whoami /all والكتابة إلى \\\\127.0.0.1\\ADMIN$\\__1556656369.7",
+      "en": "2019-04-30 20:32:51 UTC - WmiPrvSE.exe launches cmd.exe\n2019-04-30 20:32:51 UTC - whoami /all executed, output written to \\\\127.0.0.1\\ADMIN$\\__1556656369.7"
+    },
+    "mitre": {
+      "ar": "T1047 - Windows Management Instrumentation",
+      "en": "T1047 - Windows Management Instrumentation"
+    },
+    "iocs": {
+      "ar": "IEWIN7\nIEWIN7\\IEUser\n\\\\127.0.0.1\\ADMIN$\\__1556656369.7",
+      "en": "IEWIN7\nIEWIN7\\IEUser\n\\\\127.0.0.1\\ADMIN$\\__1556656369.7"
+    },
+    "recommendations": {
+      "ar": "1) عزل الجهاز IEWIN7 ومراجعة الاتصال الوارد على المنفذ 445\n2) مراجعة حساب IEUser وتغيير كلمة مروره\n3) تقييد WMI والمشاركات الإدارية\n4) إضافة قاعدة كشف: WmiPrvSE.exe يشغّل cmd.exe",
+      "en": "1) Isolate IEWIN7 and review inbound connections on port 445\n2) Review the IEUser account and reset its password\n3) Restrict WMI and administrative shares\n4) Add a detection rule: WmiPrvSE.exe spawning cmd.exe"
+    },
+    "decision": "True Positive",
+    "severity": "High"
   }
 }

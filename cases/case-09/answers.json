@@ -246,5 +246,33 @@
   "_ticket": {
     "ar": "وصل لقسم المالية إيميل يطالب بدفع فاتورة متأخرة مع مرفق محمي بكلمة مرور.",
     "en": "The Finance team received an email demanding payment of an overdue invoice with a password-protected attachment."
+  },
+  "_report": {
+    "summary": {
+      "ar": "وصل finance@contoso.com بتاريخ 2026-09-22 بريد ينتحل Fabrikam يطالب بفاتورة متأخرة مع المرفق INV-20431.pdf.iso. الفحوص فشلت (DMARC fail) والرد يذهب إلى نطاق خارجي مختلف. القرار: إيجابي حقيقي، لا يُفرج عنه.",
+      "en": "On 2026-09-22 finance@contoso.com received an email impersonating Fabrikam demanding an overdue invoice with the attachment INV-20431.pdf.iso. Authentication failed (DMARC fail) and replies go to a different external domain. Verdict: True Positive, do not release."
+    },
+    "assets": {
+      "ar": "المستلم: finance@contoso.com",
+      "en": "Recipient: finance@contoso.com"
+    },
+    "timeline": {
+      "ar": "2026-09-22 11:47:09 UTC - الإيميل ينطلق من 198.51.100.77\n2026-09-22 11:47:15 UTC - وصوله إلى EX01.contoso.com",
+      "en": "2026-09-22 11:47:09 UTC - email originates from 198.51.100.77\n2026-09-22 11:47:15 UTC - reaches EX01.contoso.com"
+    },
+    "mitre": {
+      "ar": "T1566.001 - Phishing: Spearphishing Attachment",
+      "en": "T1566.001 - Phishing: Spearphishing Attachment"
+    },
+    "iocs": {
+      "ar": "ap@fabrikam.com\nfabrikam.billing@northwindtraders-mail.com\n198.51.100.77\n198.51.100.23\nINV-20431.pdf.iso\nSHA256 de431680bdcc4fdb894a45bb0a2508ef9fe6ff6ac8e1a3adc6abe4c08f0bee03",
+      "en": "ap@fabrikam.com\nfabrikam.billing@northwindtraders-mail.com\n198.51.100.77\n198.51.100.23\nINV-20431.pdf.iso\nSHA256 de431680bdcc4fdb894a45bb0a2508ef9fe6ff6ac8e1a3adc6abe4c08f0bee03"
+    },
+    "recommendations": {
+      "ar": "1) حجز الرسالة وعدم الإفراج عنها\n2) حظر العنوانين 198.51.100.77 و198.51.100.23 والنطاق northwindtraders-mail.com\n3) التأكد من عدم فتح المرفق وإن فُتح عزل الجهاز\n4) التحقق من الفاتورة مع Fabrikam عبر قناة معروفة",
+      "en": "1) Quarantine the message and do not release it\n2) Block 198.51.100.77, 198.51.100.23 and northwindtraders-mail.com\n3) Confirm the attachment was not opened, otherwise isolate the host\n4) Verify the invoice with Fabrikam through a known channel"
+    },
+    "decision": "True Positive",
+    "severity": "High"
   }
 }

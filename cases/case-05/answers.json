@@ -178,5 +178,33 @@
   "_ticket": {
     "ar": "نبّه نظام المراقبة على استخدام أداة نظام مدمجة بطريقة غير معتادة مع إنشاء ملف جديد داخل مجلد النظام.",
     "en": "Monitoring flagged an unusual use of a built-in system tool and a new file created inside the system folder."
+  },
+  "_report": {
+    "summary": {
+      "ar": "على الجهاز MSEDGEWIN10 شُغّل السكربت memdump.vbs عبر cscript.exe، ثم استخدمت الأداة rundll32 مع comsvcs.dll (MiniDump) لتفريغ ذاكرة العملية 4868 (notepad.exe) إلى C:\\Windows\\System32\\notepad.bin بتاريخ 2019-08-30 الساعة 12:54 UTC. القرار: إيجابي حقيقي.",
+      "en": "On MSEDGEWIN10 the script memdump.vbs (run by cscript.exe) used rundll32 with comsvcs.dll (MiniDump) to dump process 4868 (notepad.exe) to C:\\Windows\\System32\\notepad.bin on 2019-08-30 at 12:54 UTC. Verdict: True Positive."
+    },
+    "assets": {
+      "ar": "الجهاز: MSEDGEWIN10\nالحساب: MSEDGEWIN10\\IEUser",
+      "en": "Host: MSEDGEWIN10\nAccount: MSEDGEWIN10\\IEUser"
+    },
+    "timeline": {
+      "ar": "2019-08-30 12:54:07 UTC - cscript.exe يشغّل memdump.vbs\n2019-08-30 12:54:08 UTC - rundll32 يفرّغ العملية 4868 إلى notepad.bin (GrantedAccess 0x1fffff)",
+      "en": "2019-08-30 12:54:07 UTC - cscript.exe runs memdump.vbs\n2019-08-30 12:54:08 UTC - rundll32 dumps process 4868 to notepad.bin (GrantedAccess 0x1fffff)"
+    },
+    "mitre": {
+      "ar": "T1003.001 - OS Credential Dumping: LSASS Memory",
+      "en": "T1003.001 - OS Credential Dumping: LSASS Memory"
+    },
+    "iocs": {
+      "ar": "C:\\ProgramData\\memdump.vbs\nC:\\Windows\\System32\\notepad.bin\ncomsvcs.dll MiniDump",
+      "en": "C:\\ProgramData\\memdump.vbs\nC:\\Windows\\System32\\notepad.bin\ncomsvcs.dll MiniDump"
+    },
+    "recommendations": {
+      "ar": "1) عزل الجهاز وحذف ملف التفريغ بعد جمع نسخة للتحليل\n2) افتراض أن بيانات الاعتماد مكشوفة وتغيير كلمات المرور\n3) تفعيل حماية LSASS وكشف استخدام comsvcs.dll MiniDump",
+      "en": "1) Isolate the host and remove the dump after taking a copy for analysis\n2) Assume credentials are exposed and reset passwords\n3) Enable LSASS protection and detect comsvcs.dll MiniDump use"
+    },
+    "decision": "True Positive",
+    "severity": "High"
   }
 }

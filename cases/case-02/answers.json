@@ -189,5 +189,33 @@
   "_ticket": {
     "ar": "وصل تنبيه من وحدة التحكم بالدومين بمحاولات مصادقة فاشلة متتالية خلال ثوانٍ على حسابات مختلفة.",
     "en": "An alert from the domain controller shows consecutive failed logons within seconds against different accounts."
+  },
+  "_report": {
+    "summary": {
+      "ar": "رصدت وحدة التحكم 01566s-win16-ir.threebeesco.com محاولات مصادقة Kerberos فاشلة من العنوان 172.16.66.1 على حسابات متعددة بتاريخ 2020-07-22 الساعة 20:29 UTC، ونجحت المصادقة لحساب normal. القرار: رش كلمات المرور (Password Spraying) وإيجابي حقيقي.",
+      "en": "The domain controller 01566s-win16-ir.threebeesco.com saw failed Kerberos authentications from 172.16.66.1 against many accounts on 2020-07-22 at 20:29 UTC, and the account normal authenticated successfully. Verdict: Password Spraying, True Positive."
+    },
+    "assets": {
+      "ar": "وحدة التحكم: 01566s-win16-ir.threebeesco.com\nحسابات غير موجودة (0x6): HD01, admin, svc-02, HD02, svc-01, bob, admin02\nحسابات موجودة (0x18): Administrator, backdoor\nحساب نجح: normal",
+      "en": "Domain controller: 01566s-win16-ir.threebeesco.com\nNon-existent accounts (0x6): HD01, admin, svc-02, HD02, svc-01, bob, admin02\nExisting accounts (0x18): Administrator, backdoor\nSuccessful account: normal"
+    },
+    "timeline": {
+      "ar": "2020-07-22 20:29:36 UTC - بدء المحاولات من 172.16.66.1 (4768 و4771)\n2020-07-22 20:29:36 UTC - نجاح المصادقة لحساب normal (0x0)",
+      "en": "2020-07-22 20:29:36 UTC - attempts start from 172.16.66.1 (4768 and 4771)\n2020-07-22 20:29:36 UTC - authentication succeeds for account normal (0x0)"
+    },
+    "mitre": {
+      "ar": "T1110.003 - Brute Force: Password Spraying",
+      "en": "T1110.003 - Brute Force: Password Spraying"
+    },
+    "iocs": {
+      "ar": "172.16.66.1\nnormal\nbackdoor",
+      "en": "172.16.66.1\nnormal\nbackdoor"
+    },
+    "recommendations": {
+      "ar": "1) حظر 172.16.66.1\n2) إعادة تعيين كلمة مرور حساب normal ومراجعة نشاطه\n3) مراجعة الحساب backdoor وتعطيله إن لم يكن مشروعًا\n4) تفعيل قفل الحساب وتنبيه على كثرة الفشل",
+      "en": "1) Block 172.16.66.1\n2) Reset the password of account normal and review its activity\n3) Review the backdoor account and disable it if not legitimate\n4) Enable account lockout and alert on repeated failures"
+    },
+    "decision": "True Positive",
+    "severity": "High"
   }
 }

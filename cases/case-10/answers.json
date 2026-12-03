@@ -136,5 +136,33 @@
   "_ticket": {
     "ar": "أبلغ موظف عن إيميل يطلب منه تحديث بيانات التأمين الطبي ويشك أنه تصيد.",
     "en": "An employee reported an email asking to update medical insurance details and suspects phishing."
+  },
+  "_report": {
+    "summary": {
+      "ar": "أبلغ موظف عن بريد من hr@contoso.com بتاريخ 2026-10-04 بخصوص التسجيل في التأمين الطبي. المرسل داخلي (10.10.7.15) وSPF وDKIM وDMARC كلها pass والرابط إلى hr.contoso.com. القرار: إنذار كاذب (False Positive).",
+      "en": "On 2026-10-04 an employee reported an email from hr@contoso.com about medical insurance enrollment. The sender is internal (10.10.7.15), SPF, DKIM and DMARC all pass, and the link goes to hr.contoso.com. Verdict: False Positive."
+    },
+    "assets": {
+      "ar": "المرسل: hr@contoso.com (داخلي)\nالمُبلِّغ: موظف من all-staff",
+      "en": "Sender: hr@contoso.com (internal)\nReporter: an all-staff recipient"
+    },
+    "timeline": {
+      "ar": "2026-10-04 05:30:06 UTC - استلام البريد من hrmail.contoso.com (10.10.7.15)\nلا توجد مؤشرات تصيد",
+      "en": "2026-10-04 05:30:06 UTC - email received from hrmail.contoso.com (10.10.7.15)\nNo phishing indicators found"
+    },
+    "mitre": {
+      "ar": "لا توجد تقنية مطابقة (بريد سليم)",
+      "en": "None (legitimate email)"
+    },
+    "iocs": {
+      "ar": "لا توجد مؤشرات اختراق",
+      "en": "No indicators of compromise"
+    },
+    "recommendations": {
+      "ar": "1) الرد على الموظف بأن الرسالة سليمة من قسم الموارد البشرية\n2) إغلاق البلاغ كإنذار كاذب\n3) شكر الموظف على اليقظة",
+      "en": "1) Reply to the employee that the message is legitimate and from HR\n2) Close the ticket as a false positive\n3) Thank the employee for being vigilant"
+    },
+    "decision": "False Positive",
+    "severity": "Low"
   }
 }

@@ -177,5 +177,33 @@
   "_ticket": {
     "ar": "جهاز داخلي يرسل عددًا كبيرًا من طلبات DNS لنطاق واحد خلال دقيقة ولا توجد حركة ويب ظاهرة.",
     "en": "An internal host sends many DNS requests to a single domain within a minute, with no visible web traffic."
+  },
+  "_report": {
+    "summary": {
+      "ar": "الجهاز 192.168.100.121 أرسل 50 طلب DNS من نوع TXT إلى النطاق ostrykebs.pl بتاريخ 2020-06-06 الساعة 06:36 UTC، وأول طلب TXT ذهب إلى 8.8.8.8. هذا نمط قناة تحكم عبر DNS. القرار: إيجابي حقيقي.",
+      "en": "Host 192.168.100.121 sent 50 TXT DNS queries to the domain ostrykebs.pl on 2020-06-06 at 06:36 UTC, and the first TXT query went to 8.8.8.8. This is a DNS command-and-control pattern. Verdict: True Positive."
+    },
+    "assets": {
+      "ar": "الجهاز المصاب: 192.168.100.121\nخادم DNS الداخلي: 192.168.100.2",
+      "en": "Infected host: 192.168.100.121\nInternal DNS server: 192.168.100.2"
+    },
+    "timeline": {
+      "ar": "2020-06-06 06:36:47 UTC - أول طلب TXT إلى 8.8.8.8 (l.ns.ostrykebs.pl)\nبعدها 50 طلب TXT إلى ostrykebs.pl",
+      "en": "2020-06-06 06:36:47 UTC - first TXT query to 8.8.8.8 (l.ns.ostrykebs.pl)\nThen 50 TXT queries to ostrykebs.pl in total"
+    },
+    "mitre": {
+      "ar": "T1071.004 - Application Layer Protocol: DNS",
+      "en": "T1071.004 - Application Layer Protocol: DNS"
+    },
+    "iocs": {
+      "ar": "192.168.100.121\nostrykebs.pl\n8.8.8.8",
+      "en": "192.168.100.121\nostrykebs.pl\n8.8.8.8"
+    },
+    "recommendations": {
+      "ar": "1) عزل الجهاز 192.168.100.121\n2) حظر النطاق ostrykebs.pl على خادم DNS\n3) منع الاستعلام المباشر إلى 8.8.8.8 من الأجهزة الداخلية\n4) تنبيه على كثرة طلبات TXT لنطاق واحد",
+      "en": "1) Isolate 192.168.100.121\n2) Block ostrykebs.pl on the DNS server\n3) Block direct queries to 8.8.8.8 from internal hosts\n4) Alert on many TXT queries to one domain"
+    },
+    "decision": "True Positive",
+    "severity": "High"
   }
 }

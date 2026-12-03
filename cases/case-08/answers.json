@@ -224,5 +224,33 @@
   "_ticket": {
     "ar": "موظفة أبلغت عن إيميل يطلب منها تأكيد كلمة مرور بريدها خلال ساعتين وإلا تفقد الوصول.",
     "en": "An employee reported an email asking her to confirm her mailbox password within two hours or lose access."
+  },
+  "_report": {
+    "summary": {
+      "ar": "استلمت sara.ahmed@contoso.com بتاريخ 2026-09-14 بريد تصيد من it-support@contoso-helpdesk.com (الخادم 203.0.113.45) ينتحل خدمة الدعم ويطلب كلمة المرور خلال ساعتين. الرابط يذهب فعليًا إلى account-verify.co. القرار: إيجابي حقيقي.",
+      "en": "On 2026-09-14 sara.ahmed@contoso.com received a phishing email from it-support@contoso-helpdesk.com (server 203.0.113.45) impersonating IT support and asking for her password within two hours. The link actually goes to account-verify.co. Verdict: True Positive."
+    },
+    "assets": {
+      "ar": "المستلمة: sara.ahmed@contoso.com",
+      "en": "Recipient: sara.ahmed@contoso.com"
+    },
+    "timeline": {
+      "ar": "2026-09-14 06:12:39 UTC - استلام البريد من 203.0.113.45\nالبريد يحتوي رابط تصيد وصورة تتبع 1x1",
+      "en": "2026-09-14 06:12:39 UTC - email received from 203.0.113.45\nThe email contains a phishing link and a 1x1 tracking image"
+    },
+    "mitre": {
+      "ar": "T1566.002 - Phishing: Spearphishing Link",
+      "en": "T1566.002 - Phishing: Spearphishing Link"
+    },
+    "iocs": {
+      "ar": "it-support@contoso-helpdesk.com\ncontoso-helpdesk.com\n203.0.113.45\naccount-verify.co",
+      "en": "it-support@contoso-helpdesk.com\ncontoso-helpdesk.com\n203.0.113.45\naccount-verify.co"
+    },
+    "recommendations": {
+      "ar": "1) حظر النطاقين account-verify.co وcontoso-helpdesk.com والعنوان 203.0.113.45\n2) حذف الرسالة من صناديق البريد\n3) إن أدخلت الموظفة كلمة المرور: إعادة تعيينها وإنهاء الجلسات وتفعيل MFA\n4) تذكير الموظفين بتدريب التصيد",
+      "en": "1) Block account-verify.co, contoso-helpdesk.com and 203.0.113.45\n2) Delete the message from mailboxes\n3) If the password was entered: reset it, revoke sessions and enable MFA\n4) Remind staff about phishing awareness"
+    },
+    "decision": "True Positive",
+    "severity": "High"
   }
 }
