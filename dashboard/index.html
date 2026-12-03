@@ -82,6 +82,25 @@ main{overflow:auto;min-width:0}
 .next{margin-top:18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .guide summary{cursor:pointer;font-weight:600}
 .guide li{margin:6px 0}
+.home-btn{margin:12px 12px 0;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-weight:600;width:calc(100% - 24px)}
+.home-btn.active{border-color:var(--accent);color:var(--accent)}
+.brand{cursor:pointer}
+.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:14px;margin-top:16px}
+@media(max-width:1000px){.hero{grid-template-columns:1fr}}
+.featured{background:linear-gradient(135deg,#14303a,#121a23 70%);border:1px solid var(--accent)}
+.featured h2{margin:8px 0 6px;font-size:22px}
+.featured p{color:var(--muted);margin:0 0 14px;line-height:1.6}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.pill{background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:3px 11px;font-size:12px;color:var(--text)}
+.route{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.route li{display:flex;gap:12px;align-items:flex-start}
+.route .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--panel2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--accent)}
+.route b{display:block;font-size:13.5px}
+.route span{color:var(--muted);font-size:12.5px}
+.qbar{height:6px;background:var(--panel2);border-radius:3px;overflow:hidden;min-width:90px}
+.qbar i{display:block;height:100%;background:var(--accent)}
+.st{font-size:12px;font-weight:600}
+.st.New{color:var(--high)}.st.Progress{color:var(--medium)}.st.Resolved{color:#4fc98a}
 .btn.danger{background:none;color:var(--critical);border:1px solid #4a2326}
 .btn:disabled{opacity:.6;cursor:wait}
 .tabs{display:flex;gap:4px;margin-top:14px;overflow-x:auto}
@@ -162,7 +181,8 @@ textarea:focus,input:focus,select:focus{outline:1px solid var(--accent);border-c
 <body>
 <div class="app">
   <aside>
-    <div class="brand"><b>SOC Hunting Lab</b><span>Threat Hunting Dashboard</span></div>
+    <div class="brand" id="brand"><b>SOC Hunting Lab</b><span>Threat Hunting Dashboard</span></div>
+    <button class="home-btn" id="home">Home</button>
     <button class="new-btn" id="newCase">+ New Case</button>
     <button class="learn-btn" id="learn">Learn <span class="new-tag" id="learnTag" hidden>Start here</span></button>
     <button class="stop-btn" id="stopAll">■ Stop</button>
@@ -222,7 +242,8 @@ async function loadCases(select){
   renderCases();
   let seen = true; try { seen = !!localStorage.getItem("soc-learn-seen"); } catch(e) {}
   if (!seen) $("#learnTag").hidden = false;
-  if (!select && (location.hash === "#learn" || (!location.hash && !seen))) return showLearn();
+  if (!select && location.hash === "#learn") return showLearn();
+  if (!select && (!location.hash || location.hash === "#home")) return showHome();
   const want = select || location.hash.slice(1) || (state.cases[0] && state.cases[0].id);
   if (want) await selectCase(state.cases.some(c=>c.id===want) ? want : state.cases[0].id);
 }
@@ -238,11 +259,58 @@ function renderCases(){
   document.querySelectorAll(".case-btn").forEach(b => b.onclick = () => selectCase(b.dataset.id));
 }
 let learnHtml = null;
+
+const KIND = c => [c.has_evtx && "Windows logs", c.has_pcap && "Network", c.has_email && "Email"].filter(Boolean).join(" + ") || (c.custom ? "Custom" : "Lab case");
+const MINUTES = {"case-11": 10};
+const LEVEL_C = {"Beginner":"var(--low)","Intermediate":"var(--medium)","Advanced":"var(--high)"};
+const caseStatus = c => { const p = c.progress || {}; return p.reported ? "Resolved" : (p.started ? "Progress" : "New"); };
+const statusLabel = s => s === "Progress" ? "In progress" : s;
+async function showHome(){
+  state.view = "home"; state.current = null; history.replaceState(null, "", "#home");
+  state.cases = await api("/api/cases");
+  renderCases(); $("#learn").classList.remove("active"); $("#home").classList.add("active");
+  const lab = state.cases.filter(c => !c.custom), mine = state.cases.filter(c => c.custom);
+  const all = [...lab, ...mine];
+  const n = s => all.filter(c => caseStatus(c) === s).length;
+  const fresh = lab.find(c => c.id === "case-11");
+  const next = all.find(c => caseStatus(c) !== "Resolved" && c.id === "case-11") || all.find(c => caseStatus(c) !== "Resolved");
+  const seen = (() => { try { return !!localStorage.getItem("soc-learn-seen"); } catch(e) { return true; } })();
+  const kpi = (v, l, c) => `<div class="kpi" style="--c:${c}"><div class="v" style="font-size:26px">${v}</div><div class="l">${l}</div></div>`;
+  $("#head").innerHTML = `<div class="head-row"><div><h1>SOC Console</h1><div class="sub"><span>Your case queue. Pick a case, investigate, and submit your report.</span></div></div></div>`;
+  const rows = [...all].sort((a,b) => (b.id==="case-11") - (a.id==="case-11") || a.id.localeCompare(b.id));
+  $("#content").innerHTML = `
+    <div class="grid kpis">${kpi(all.length, "Total cases", "var(--accent)")}${kpi(n("New"), "New", "var(--high)")}${kpi(n("Progress"), "In progress", "var(--medium)")}${kpi(n("Resolved"), "Resolved", "#4fc98a")}</div>
+    <div class="hero">
+      ${fresh ? `<div class="card featured"><span class="new-tag" style="margin:0">NEW</span>
+        <h2>${esc(fresh.id.toUpperCase())}: ${esc(caseTitle(fresh))}</h2>
+        <p>The Finance team reported an urgent email that appears to come from the CEO. Find out who is really behind it and close the ticket with a report.</p>
+        <div class="pills"><span class="pill">${MINUTES[fresh.id]} minutes</span><span class="pill">${esc(caseLevel(fresh))}</span><span class="pill">${esc(KIND(fresh))}</span><span class="pill">Auto-checked answers</span><span class="pill">Downloadable report</span></div>
+        <button class="btn" data-open="${fresh.id}">${caseStatus(fresh)==="New" ? "Start this case" : "Continue"}</button></div>` : ""}
+      <div class="card"><h3>How it works</h3><ol class="route">
+        <li><span class="n">1</span><div><b>Read the ticket</b><span>Each case starts as a ticket from a user or an alert.</span></div></li>
+        <li><span class="n">2</span><div><b>Investigate in the dashboard</b><span>Open the evidence tabs and answer the questions. Each answer is checked instantly.</span></div></li>
+        <li><span class="n">3</span><div><b>Write and download your report</b><span>A draft is prepared from your answers. Review it and download.</span></div></li>
+      </ol>${seen ? "" : `<div class="toolbar mt"><button class="btn ghost" id="goLearn">Read the Learn guide first</button></div>`}</div>
+    </div>
+    <div class="section-title">Case queue</div>
+    <div class="wrap"><table><thead><tr><th>Ticket</th><th>Case</th><th>Type</th><th>Level</th><th>Status</th><th>Progress</th><th></th></tr></thead><tbody>
+      ${rows.map(c => { const s = caseStatus(c), p = c.progress || {}, pct = p.total ? Math.round(p.answered / p.total * 100) : (s==="Resolved"?100:0);
+        return `<tr class="r" data-open="${c.id}"><td class="mono">${esc(c.id.toUpperCase())}${c.id==="case-11" ? ` <span class="new-tag">NEW</span>` : ""}</td>
+        <td>${esc(caseTitle(c))}</td><td>${esc(KIND(c))}</td>
+        <td><span class="badge" style="--c:${LEVEL_C[caseLevel(c)] || "var(--informational)"}">${esc(caseLevel(c))}</span></td>
+        <td><span class="st ${s}">${statusLabel(s)}</span></td>
+        <td><div class="qbar"><i style="width:${pct}%"></i></div></td>
+        <td><button class="btn ghost" data-open="${c.id}">${s==="New" ? "Start" : (s==="Resolved" ? "Review" : "Continue")}</button></td></tr>`; }).join("")}
+    </tbody></table></div>
+    ${next ? `<div class="card next"><div class="ar"><b>Next recommended</b><br><span class="count">${esc(next.id.toUpperCase())}: ${esc(caseTitle(next))}</span></div><button class="btn" data-open="${next.id}">Open</button></div>` : ""}`;
+  document.querySelectorAll("[data-open]").forEach(b => b.onclick = e => { e.stopPropagation(); selectCase(b.dataset.open); });
+  if ($("#goLearn")) $("#goLearn").onclick = showLearn;
+}
 async function showLearn(){
   state.view = "learn"; state.current = null; history.replaceState(null, "", "#learn");
   try { localStorage.setItem("soc-learn-seen", "1"); } catch(e) {}
   $("#learnTag").hidden = true;
-  renderCases(); $("#learn").classList.add("active");
+  renderCases(); $("#home").classList.remove("active"); $("#learn").classList.add("active");
   const nav = [["method","Method"],["decisions","Triage"],["windows","Windows events"],["sysmon","Sysmon"],["zeek","Zeek"],["email","Email"],["iocs","IOCs"],["spl","Search"]];
   $("#head").innerHTML = `<div class="head-row"><div><h1>Learn</h1><div class="sub"><span>Read this before your first case, and come back whenever you need a reference.</span></div></div>
     <button class="btn" id="firstCase">Start Case 01</button></div>
@@ -253,7 +321,7 @@ async function showLearn(){
   document.querySelectorAll(".tab[data-s]").forEach(b => b.onclick = () => { const el = document.getElementById(b.dataset.s); if (el) $("main").scrollTo({top: el.offsetTop - $(".head").offsetHeight - 10, behavior: "smooth"}); });
 }
 async function selectCase(id){
-  state.view = "case"; $("#learn").classList.remove("active");
+  state.view = "case"; $("#learn").classList.remove("active"); $("#home").classList.remove("active");
   if (id !== state.current){ state.tab = "overview"; state.runLog = ""; state.spl = null; state.iocType = ""; state.events = null; }
   state.current = id; state.open = null; state.q = ""; state.filter = new Set(LEVELS); state.limit = 300; state.eid = ""; state.zlog = "";
   history.replaceState(null, "", "#" + id);
@@ -981,6 +1049,8 @@ function openNewCase(){
 }
 $("#newCase").onclick = openNewCase;
 $("#learn").onclick = showLearn;
+$("#home").onclick = showHome;
+$("#brand").onclick = showHome;
 loadCases();
 
 $("#stopAll").onclick = async () => {

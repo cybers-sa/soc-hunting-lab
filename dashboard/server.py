@@ -519,6 +519,11 @@ class Handler(SimpleHTTPRequestHandler):
             for n in names:
                 m = case_meta(n)
                 m.pop("readme", None)
+                notes = load_notes(n)
+                m["progress"] = {"started": any(v for k, v in notes.items() if k not in ("drafted",)),
+                                 "reported": bool(str(notes.get("summary", "")).strip()),
+                                 "answered": sum(1 for k in load_key(n) if k.isdigit() and notes.get("ok" + k)),
+                                 "total": sum(1 for k in load_key(n) if k.isdigit())}
                 out.append(m)
             return self.send_json(out)
         if url.path in ("/api/case", "/api/raw"):
