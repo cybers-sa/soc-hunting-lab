@@ -201,8 +201,9 @@ def case_data(name):
     key = load_key(name)
     meta["checkable"] = [int(k) for k in key if k.isdigit()]
     meta["anchors"] = {k: v["anchor"] for k, v in key.items() if k.isdigit() and v.get("anchor")}
-    meta["guide"] = key.get("_guide", [])
-    meta["steps"] = key.get("_steps", [])
+    meta["ticket"] = key.get("_ticket")
+    meta["qlist"] = [{"n": int(k), "q": v.get("q"), "anchor": v.get("anchor", "drawer")}
+                     for k, v in sorted(((k, v) for k, v in key.items() if k.isdigit()), key=lambda kv: int(kv[0])) if v.get("q")]
     meta["iocs"] = extract_iocs(meta)
     return meta
 
@@ -219,33 +220,25 @@ def load_key(name):
         return {}
 
 
+def alt_in(alt, text):
+    alt = norm_text(alt).strip()
+    if not alt:
+        return False
+    if len(alt) <= 3:
+        return re.search(r"(?<!\w)" + re.escape(alt) + r"(?!\w)", text) is not None
+    return alt in text
+
+
 def check_answer(name, q, answer, attempt=1):
     spec = load_key(name).get(str(q))
     if not spec:
         return {"error": "no key"}
     text = norm_text(answer)
-    missing = [g["label"] for g in spec["groups"] if not any(norm_text(a).strip() in text for a in g["any"])]
+    done = sum(1 for g in spec["groups"] if any(alt_in(a, text) for a in g["any"]))
     need = spec.get("min", len(spec["groups"]))
-    done = len(spec["groups"]) - len(missing)
     hints = spec.get("hints") or []
-    hint = hints[min(max(attempt, 1), len(hints)) - 1] if hints and done < need else ""
-    return {"correct": done >= need, "hint": hint}
-
-
-def build_draft(name, answers):
-    key = load_key(name)
-    tpl = key.get("_report")
-    qs = [k for k in key if k.isdigit()]
-    if not tpl or not all(check_answer(name, int(q), answers.get("q" + q, ""))["correct"] for q in qs):
-        return {"error": "Answer all questions correctly first"}
-    vals = dict(key.get("_values", {}))
-    vals["q5"] = str(answers.get("q5", "")).strip()
-    out = {}
-    for field, text in tpl.items():
-        for k, v in vals.items():
-            text = text.replace("{" + k + "}", v)
-        out[field] = text
-    return {"fields": out}
+    ok = done >= need
+    return {"correct": ok, "hint": hints[min(max(attempt, 1), len(hints)) - 1] if hints and not ok else None}
 
 
 class LinkParser(html.parser.HTMLParser):
@@ -581,13 +574,6 @@ class Handler(SimpleHTTPRequestHandler):
                 return self.send_json(check_answer(name, int(body.get("q")), body.get("answer", ""), int(body.get("attempt", 1))))
             except (ValueError, TypeError):
                 return self.send_json({"error": "bad request"}, 400)
-        if url.path == "/api/draft":
-            try:
-                body = json.loads(self.read_body(256 * 1024) or b"{}")
-                r = build_draft(name, body.get("answers") or {})
-            except (ValueError, TypeError):
-                return self.send_json({"error": "bad request"}, 400)
-            return self.send_json(r, 400 if "error" in r else 200)
         if url.path == "/api/run":
             return self.send_json(run_analysis(name))
         if url.path == "/api/notes":

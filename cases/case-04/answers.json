@@ -1,0 +1,134 @@
+{
+  "1": {
+    "anchor": "drawer",
+    "q": {
+      "ar": "ما اسم الجهاز المتأثر؟",
+      "en": "What is the name of the affected computer?"
+    },
+    "groups": [
+      {
+        "label": "answer",
+        "any": [
+          "dc1"
+        ]
+      }
+    ],
+    "hints": [
+      {
+        "ar": "حقل Computer في Raw Events.",
+        "en": "The Computer field in Raw Events."
+      },
+      {
+        "ar": "اسم وحدة التحكم بالدومين.",
+        "en": "The domain controller name."
+      }
+    ]
+  },
+  "2": {
+    "anchor": "drawer",
+    "q": {
+      "ar": "ما العملية الأب لـ osk.exe؟",
+      "en": "What is the parent process of osk.exe?"
+    },
+    "groups": [
+      {
+        "label": "answer",
+        "any": [
+          "utilman"
+        ]
+      }
+    ],
+    "hints": [
+      {
+        "ar": "انظر حقل ParentImage في حدث تشغيل osk.exe.",
+        "en": "Look at ParentImage in the osk.exe event."
+      },
+      {
+        "ar": "ملف Ease of Access.",
+        "en": "The Ease of Access program."
+      }
+    ]
+  },
+  "3": {
+    "anchor": "drawer",
+    "q": {
+      "ar": "ماذا يقول حقل Description في حدث osk.exe؟ (ما يكشف أنه ليس لوحة المفاتيح)",
+      "en": "What does the Description field of osk.exe say? (it reveals it is not the on-screen keyboard)"
+    },
+    "groups": [
+      {
+        "label": "answer",
+        "any": [
+          "command processor",
+          "cmd",
+          "معالج الأوامر"
+        ]
+      }
+    ],
+    "hints": [
+      {
+        "ar": "انظر Description في حدث EID 1.",
+        "en": "Look at Description in the EID 1 event."
+      },
+      {
+        "ar": "الوصف يخص برنامج الأوامر.",
+        "en": "The description belongs to the command shell."
+      }
+    ]
+  },
+  "4": {
+    "anchor": "drawer",
+    "q": {
+      "ar": "بأي صلاحية عمل الأمر؟",
+      "en": "Under which privilege level did the command run?"
+    },
+    "groups": [
+      {
+        "label": "answer",
+        "any": [
+          "system"
+        ]
+      }
+    ],
+    "hints": [
+      {
+        "ar": "انظر حقل User أو IntegrityLevel.",
+        "en": "Look at the User or IntegrityLevel field."
+      },
+      {
+        "ar": "أعلى صلاحية في ويندوز.",
+        "en": "The highest privilege in Windows."
+      }
+    ]
+  },
+  "5": {
+    "anchor": "drawer",
+    "q": {
+      "ar": "ما رقم تقنية MITRE ATT&CK؟",
+      "en": "Which MITRE ATT&CK technique ID?"
+    },
+    "groups": [
+      {
+        "label": "answer",
+        "any": [
+          "t1546",
+          "t1015"
+        ]
+      }
+    ],
+    "hints": [
+      {
+        "ar": "التقنية: Accessibility Features.",
+        "en": "Technique: Accessibility Features."
+      },
+      {
+        "ar": "T1546.008.",
+        "en": "T1546.008."
+      }
+    ]
+  },
+  "_ticket": {
+    "ar": "على وحدة التحكم بالدومين ظهر أمر استطلاع يعمل بأعلى صلاحية دون أي تسجيل دخول لمستخدم.",
+    "en": "On the domain controller a reconnaissance command ran with the highest privilege without any user logon."
+  }
+}

@@ -1,0 +1,250 @@
+{
+  "1": {
+    "anchor": "header",
+    "q": {
+      "ar": "ما عنوان Reply-To؟",
+      "en": "What is the Reply-To address?"
+    },
+    "groups": [
+      {
+        "label": "answer",
+        "any": [
+          "fabrikam.billing@northwindtraders-mail.com"
+        ]
+      }
+    ],
+    "hints": [
+      {
+        "ar": "قارنه مع From في تبويب Email.",
+        "en": "Compare it with From in the Email tab."
+      },
+      {
+        "ar": "نطاقه northwindtraders-mail.com.",
+        "en": "Its domain is northwindtraders-mail.com."
+      }
+    ]
+  },
+  "2": {
+    "anchor": "auth",
+    "q": {
+      "ar": "ما نتيجة DMARC؟",
+      "en": "What is the DMARC result?"
+    },
+    "groups": [
+      {
+        "label": "answer",
+        "any": [
+          "fail",
+          "فشل"
+        ]
+      }
+    ],
+    "hints": [
+      {
+        "ar": "قسم Authentication.",
+        "en": "The Authentication section."
+      },
+      {
+        "ar": "أربعة أحرف باللون الأحمر.",
+        "en": "Four letters, in red."
+      }
+    ]
+  },
+  "3": {
+    "anchor": "hops",
+    "q": {
+      "ar": "ما عنوان IP الذي انطلق منه الإيميل أولًا؟",
+      "en": "Which IP did the email originate from?"
+    },
+    "groups": [
+      {
+        "label": "answer",
+        "any": [
+          "198.51.100.77"
+        ]
+      }
+    ],
+    "hints": [
+      {
+        "ar": "أول صف في Delivery path.",
+        "en": "The first row of Delivery path."
+      },
+      {
+        "ar": "ليس 198.51.100.23.",
+        "en": "It is not 198.51.100.23."
+      }
+    ]
+  },
+  "4": {
+    "anchor": "attach",
+    "q": {
+      "ar": "ما اسم المرفق؟",
+      "en": "What is the attachment name?"
+    },
+    "groups": [
+      {
+        "label": "answer",
+        "any": [
+          "inv-20431.pdf.iso"
+        ]
+      }
+    ],
+    "hints": [
+      {
+        "ar": "قسم Attachments.",
+        "en": "The Attachments section."
+      },
+      {
+        "ar": "ينتهي بامتداد مزدوج.",
+        "en": "It ends with a double extension."
+      }
+    ]
+  },
+  "5": {
+    "anchor": "attach",
+    "q": {
+      "ar": "ما الامتداد الحقيقي للمرفق؟",
+      "en": "What is the attachment's real extension?"
+    },
+    "groups": [
+      {
+        "label": "answer",
+        "any": [
+          "iso"
+        ]
+      }
+    ],
+    "hints": [
+      {
+        "ar": "الامتداد الأخير هو الحقيقي.",
+        "en": "The last extension is the real one."
+      },
+      {
+        "ar": "صورة قرص.",
+        "en": "A disc image."
+      }
+    ]
+  },
+  "6": {
+    "anchor": "attach",
+    "q": {
+      "ar": "ما قيمة SHA256 للمرفق؟ (الصقها كاملة)",
+      "en": "What is the attachment SHA256? (paste it in full)"
+    },
+    "groups": [
+      {
+        "label": "answer",
+        "any": [
+          "de431680bdcc4fdb894a45bb0a2508ef9fe6ff6ac8e1a3adc6abe4c08f0bee03"
+        ]
+      }
+    ],
+    "hints": [
+      {
+        "ar": "قسم Attachments يعرض SHA256.",
+        "en": "The Attachments section shows SHA256."
+      },
+      {
+        "ar": "تبدأ بـ de4316.",
+        "en": "It starts with de4316."
+      }
+    ]
+  },
+  "7": {
+    "anchor": "body",
+    "q": {
+      "ar": "اذكر أسلوب هندسة اجتماعية واحدًا مستخدمًا.",
+      "en": "Name one social-engineering technique used."
+    },
+    "groups": [
+      {
+        "label": "answer",
+        "any": [
+          "استعجال",
+          "عاجل",
+          "urgen",
+          "تعليق الخدمة",
+          "suspension",
+          "انتحال",
+          "impersonat",
+          "authority",
+          "سلطه",
+          "كلمة مرور",
+          "password"
+        ]
+      }
+    ],
+    "hints": [
+      {
+        "ar": "اقرأ نص الرسالة.",
+        "en": "Read the message body."
+      },
+      {
+        "ar": "فكّر في الضغط وانتحال جهة معروفة.",
+        "en": "Think about pressure and impersonating a known company."
+      }
+    ]
+  },
+  "8": {
+    "anchor": "body",
+    "q": {
+      "ar": "ما رقم تقنية MITRE ATT&CK؟",
+      "en": "Which MITRE ATT&CK technique ID?"
+    },
+    "groups": [
+      {
+        "label": "answer",
+        "any": [
+          "t1566"
+        ]
+      }
+    ],
+    "hints": [
+      {
+        "ar": "Initial Access: Phishing.",
+        "en": "Initial Access: Phishing."
+      },
+      {
+        "ar": "T1566.001 (مرفق).",
+        "en": "T1566.001 (attachment)."
+      }
+    ]
+  },
+  "9": {
+    "anchor": "body",
+    "q": {
+      "ar": "هل تفرج عن الإيميل؟ (نعم أو لا)",
+      "en": "Do you release the email? (yes or no)"
+    },
+    "groups": [
+      {
+        "label": "answer",
+        "any": [
+          "لا",
+          "no",
+          "block",
+          "حظر",
+          "منع",
+          "عزل",
+          "quarantine",
+          "حذف",
+          "delete"
+        ]
+      }
+    ],
+    "hints": [
+      {
+        "ar": "هل المرسل موثوق؟",
+        "en": "Is the sender trustworthy?"
+      },
+      {
+        "ar": "المرسل مزيّف والمرفق خطير.",
+        "en": "The sender is fake and the attachment is dangerous."
+      }
+    ]
+  },
+  "_ticket": {
+    "ar": "وصل لقسم المالية إيميل يطالب بدفع فاتورة متأخرة مع مرفق محمي بكلمة مرور.",
+    "en": "The Finance team received an email demanding payment of an overdue invoice with a password-protected attachment."
+  }
+}

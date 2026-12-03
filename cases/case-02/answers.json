@@ -1,0 +1,193 @@
+{
+  "1": {
+    "anchor": "drawer",
+    "q": {
+      "ar": "ما عنوان IP مصدر المحاولات؟",
+      "en": "What is the source IP of the attempts?"
+    },
+    "groups": [
+      {
+        "label": "answer",
+        "any": [
+          "172.16.66.1"
+        ]
+      }
+    ],
+    "hints": [
+      {
+        "ar": "انظر حقل IpAddress في أحداث Kerberos.",
+        "en": "Look at the IpAddress field in the Kerberos events."
+      },
+      {
+        "ar": "العنوان من الشبكة 172.16.",
+        "en": "The address is in the 172.16 range."
+      }
+    ]
+  },
+  "2": {
+    "anchor": "drawer",
+    "q": {
+      "ar": "ما رقم الحدث الذي يسجل فشل المصادقة المسبقة لـ Kerberos (Pre-Authentication)؟",
+      "en": "Which Event ID records a failed Kerberos pre-authentication?"
+    },
+    "groups": [
+      {
+        "label": "answer",
+        "any": [
+          "4771"
+        ]
+      }
+    ],
+    "hints": [
+      {
+        "ar": "ابحث في Search عن EventID بالأعداد 4768 و 4771.",
+        "en": "Search for EventIDs 4768 and 4771."
+      },
+      {
+        "ar": "الرقم الذي يظهر معه الرمز 0x18.",
+        "en": "The one that appears with status 0x18."
+      }
+    ]
+  },
+  "3": {
+    "anchor": "drawer",
+    "q": {
+      "ar": "ماذا يعني رمز الحالة 0x6؟",
+      "en": "What does status code 0x6 mean?"
+    },
+    "groups": [
+      {
+        "label": "answer",
+        "any": [
+          "غير موجود",
+          "لا يوجد",
+          "not exist",
+          "doesn't exist",
+          "does not exist",
+          "unknown",
+          "not found",
+          "غير معروف"
+        ]
+      }
+    ],
+    "hints": [
+      {
+        "ar": "0x6 = KDC_ERR_C_PRINCIPAL_UNKNOWN.",
+        "en": "0x6 = KDC_ERR_C_PRINCIPAL_UNKNOWN."
+      },
+      {
+        "ar": "المستخدم لا وجود له في الدومين.",
+        "en": "The user does not exist in the domain."
+      }
+    ]
+  },
+  "4": {
+    "anchor": "drawer",
+    "q": {
+      "ar": "ماذا يعني رمز الحالة 0x18؟",
+      "en": "What does status code 0x18 mean?"
+    },
+    "groups": [
+      {
+        "label": "answer",
+        "any": [
+          "كلمة المرور",
+          "كلمه المرور",
+          "password",
+          "pre-auth",
+          "preauth"
+        ]
+      }
+    ],
+    "hints": [
+      {
+        "ar": "0x18 = KDC_ERR_PREAUTH_FAILED.",
+        "en": "0x18 = KDC_ERR_PREAUTH_FAILED."
+      },
+      {
+        "ar": "المستخدم موجود لكن كلمة المرور خاطئة.",
+        "en": "The user exists but the password is wrong."
+      }
+    ]
+  },
+  "5": {
+    "anchor": "drawer",
+    "q": {
+      "ar": "أي حساب نجحت المصادقة له (الحالة 0x0) من نفس المصدر؟",
+      "en": "Which account authenticated successfully (status 0x0) from the same source?"
+    },
+    "groups": [
+      {
+        "label": "answer",
+        "any": [
+          "normal"
+        ]
+      }
+    ],
+    "hints": [
+      {
+        "ar": "ابحث عن الحالة 0x0 في أحداث 4768.",
+        "en": "Look for status 0x0 in the 4768 events."
+      },
+      {
+        "ar": "اسم الحساب كلمة إنجليزية عادية.",
+        "en": "The account name is a plain English word."
+      }
+    ]
+  },
+  "6": {
+    "anchor": "drawer",
+    "q": {
+      "ar": "ما اسم هذا الهجوم؟",
+      "en": "What is this attack called?"
+    },
+    "groups": [
+      {
+        "label": "answer",
+        "any": [
+          "spray",
+          "رش"
+        ]
+      }
+    ],
+    "hints": [
+      {
+        "ar": "محاولة كلمة مرور واحدة على حسابات كثيرة.",
+        "en": "One password attempted against many accounts."
+      },
+      {
+        "ar": "Password ...",
+        "en": "Password ..."
+      }
+    ]
+  },
+  "7": {
+    "anchor": "drawer",
+    "q": {
+      "ar": "ما رقم تقنية MITRE ATT&CK؟",
+      "en": "Which MITRE ATT&CK technique ID?"
+    },
+    "groups": [
+      {
+        "label": "answer",
+        "any": [
+          "t1110"
+        ]
+      }
+    ],
+    "hints": [
+      {
+        "ar": "الفئة Credential Access: Brute Force.",
+        "en": "Category: Credential Access, Brute Force."
+      },
+      {
+        "ar": "T1110.003.",
+        "en": "T1110.003."
+      }
+    ]
+  },
+  "_ticket": {
+    "ar": "وصل تنبيه من وحدة التحكم بالدومين بمحاولات مصادقة فاشلة متتالية خلال ثوانٍ على حسابات مختلفة.",
+    "en": "An alert from the domain controller shows consecutive failed logons within seconds against different accounts."
+  }
+}

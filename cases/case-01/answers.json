@@ -1,0 +1,131 @@
+{
+  "1": {
+    "anchor": "drawer",
+    "q": {
+      "ar": "ما رقم الحدث (Event ID) الذي يدل على مسح سجل الأمان؟",
+      "en": "Which Event ID shows the Security log was cleared?"
+    },
+    "groups": [
+      {
+        "label": "answer",
+        "any": [
+          "1102"
+        ]
+      }
+    ],
+    "hints": [
+      {
+        "ar": "ابدأ بأعلى تنبيه في تبويب Hayabusa Alerts.",
+        "en": "Start with the top alert in the Hayabusa Alerts tab."
+      },
+      {
+        "ar": "افتح تفاصيل التنبيه وانظر حقل EventID.",
+        "en": "Open the alert details and look at the EventID field."
+      }
+    ]
+  },
+  "2": {
+    "anchor": "drawer",
+    "q": {
+      "ar": "ما اسم الجهاز المتأثر؟",
+      "en": "What is the name of the affected computer?"
+    },
+    "groups": [
+      {
+        "label": "answer",
+        "any": [
+          "pc01"
+        ]
+      }
+    ],
+    "hints": [
+      {
+        "ar": "اسم الجهاز في حقل Computer.",
+        "en": "The computer name is in the Computer field."
+      },
+      {
+        "ar": "يبدأ الاسم بـ PC.",
+        "en": "The name starts with PC."
+      }
+    ]
+  },
+  "3": {
+    "anchor": "drawer",
+    "q": {
+      "ar": "ما الحساب الذي نفّذ المسح؟",
+      "en": "Which account cleared the log?"
+    },
+    "groups": [
+      {
+        "label": "answer",
+        "any": [
+          "user01"
+        ]
+      }
+    ],
+    "hints": [
+      {
+        "ar": "انظر حقل SubjectUserName.",
+        "en": "Look at the SubjectUserName field."
+      },
+      {
+        "ar": "اسم الحساب يبدأ بـ user.",
+        "en": "The account name starts with user."
+      }
+    ]
+  },
+  "4": {
+    "anchor": "drawer",
+    "q": {
+      "ar": "في أي ساعة ودقيقة حدث ذلك بتوقيت UTC؟ (مثال: 08:15)",
+      "en": "At what time did it happen in UTC? (e.g. 08:15)"
+    },
+    "groups": [
+      {
+        "label": "answer",
+        "any": [
+          "23:35"
+        ]
+      }
+    ],
+    "hints": [
+      {
+        "ar": "انظر حقل الوقت في التنبيه.",
+        "en": "Look at the timestamp of the alert."
+      },
+      {
+        "ar": "الساعة 23.",
+        "en": "The hour is 23."
+      }
+    ]
+  },
+  "5": {
+    "anchor": "drawer",
+    "q": {
+      "ar": "ما رقم تقنية MITRE ATT&CK المطابقة؟ (مثال: T1000)",
+      "en": "Which MITRE ATT&CK technique ID matches? (e.g. T1000)"
+    },
+    "groups": [
+      {
+        "label": "answer",
+        "any": [
+          "t1070"
+        ]
+      }
+    ],
+    "hints": [
+      {
+        "ar": "التقنية من فئة Defense Evasion.",
+        "en": "The technique belongs to Defense Evasion."
+      },
+      {
+        "ar": "الرقم يبدأ بـ T1070.",
+        "en": "The ID starts with T1070."
+      }
+    ]
+  },
+  "_ticket": {
+    "ar": "لاحظ فريق المراقبة أن سجلات الأمان في جهاز مستخدم بدأت فجأة من وقت متأخر. المطلوب معرفة ما حدث.",
+    "en": "The monitoring team noticed the Security log on a user's machine suddenly starts at a late time. Find out what happened."
+  }
+}

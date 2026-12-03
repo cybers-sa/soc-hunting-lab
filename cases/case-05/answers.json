@@ -1,0 +1,182 @@
+{
+  "1": {
+    "anchor": "drawer",
+    "q": {
+      "ar": "ما اسم السكربت الذي بدأ السلسلة؟",
+      "en": "What is the name of the script that started the chain?"
+    },
+    "groups": [
+      {
+        "label": "answer",
+        "any": [
+          "memdump.vbs"
+        ]
+      }
+    ],
+    "hints": [
+      {
+        "ar": "انظر CommandLine لعملية cscript.exe.",
+        "en": "Look at the CommandLine of cscript.exe."
+      },
+      {
+        "ar": "الملف في ProgramData وامتداده .vbs.",
+        "en": "The file is in ProgramData with a .vbs extension."
+      }
+    ]
+  },
+  "2": {
+    "anchor": "drawer",
+    "q": {
+      "ar": "ما المكتبة المستخدمة لتفريغ الذاكرة؟",
+      "en": "Which library was used to dump memory?"
+    },
+    "groups": [
+      {
+        "label": "answer",
+        "any": [
+          "comsvcs"
+        ]
+      }
+    ],
+    "hints": [
+      {
+        "ar": "انظر أمر rundll32.",
+        "en": "Look at the rundll32 command."
+      },
+      {
+        "ar": "اسم المكتبة comsvcs.dll.",
+        "en": "The library is comsvcs.dll."
+      }
+    ]
+  },
+  "3": {
+    "anchor": "drawer",
+    "q": {
+      "ar": "ما رقم العملية المستهدفة (PID)؟",
+      "en": "What is the PID of the targeted process?"
+    },
+    "groups": [
+      {
+        "label": "answer",
+        "any": [
+          "4868"
+        ]
+      }
+    ],
+    "hints": [
+      {
+        "ar": "هو الرقم بعد MiniDump في الأمر.",
+        "en": "It is the number after MiniDump in the command."
+      },
+      {
+        "ar": "رقم من أربع خانات يبدأ بـ 48.",
+        "en": "A four-digit number starting with 48."
+      }
+    ]
+  },
+  "4": {
+    "anchor": "drawer",
+    "q": {
+      "ar": "ما اسم ملف التفريغ؟",
+      "en": "What is the name of the dump file?"
+    },
+    "groups": [
+      {
+        "label": "answer",
+        "any": [
+          "notepad.bin"
+        ]
+      }
+    ],
+    "hints": [
+      {
+        "ar": "انظر حدث إنشاء الملف (EID 11).",
+        "en": "Look at the file creation event (EID 11)."
+      },
+      {
+        "ar": "اسم Notepad بامتداد مضلل.",
+        "en": "Notepad's name with a misleading extension."
+      }
+    ]
+  },
+  "5": {
+    "anchor": "drawer",
+    "q": {
+      "ar": "ما العملية الأب لـ rundll32؟",
+      "en": "What is the parent process of rundll32?"
+    },
+    "groups": [
+      {
+        "label": "answer",
+        "any": [
+          "wmiprvse"
+        ]
+      }
+    ],
+    "hints": [
+      {
+        "ar": "انظر حقل ParentImage.",
+        "en": "Look at the ParentImage field."
+      },
+      {
+        "ar": "العملية من مجلد wbem.",
+        "en": "The process lives in the wbem folder."
+      }
+    ]
+  },
+  "6": {
+    "anchor": "drawer",
+    "q": {
+      "ar": "ما قيمة GrantedAccess في حدث الوصول للعملية؟",
+      "en": "What is the GrantedAccess value in the process access event?"
+    },
+    "groups": [
+      {
+        "label": "answer",
+        "any": [
+          "0x1fffff",
+          "1fffff"
+        ]
+      }
+    ],
+    "hints": [
+      {
+        "ar": "حدث EID 10 (ProcessAccess).",
+        "en": "Event EID 10 (ProcessAccess)."
+      },
+      {
+        "ar": "صلاحية كاملة: 0x1f....",
+        "en": "Full access: 0x1f...."
+      }
+    ]
+  },
+  "7": {
+    "anchor": "drawer",
+    "q": {
+      "ar": "ما رقم تقنية MITRE ATT&CK؟",
+      "en": "Which MITRE ATT&CK technique ID?"
+    },
+    "groups": [
+      {
+        "label": "answer",
+        "any": [
+          "t1003"
+        ]
+      }
+    ],
+    "hints": [
+      {
+        "ar": "الفئة Credential Access: OS Credential Dumping.",
+        "en": "Category: Credential Access, OS Credential Dumping."
+      },
+      {
+        "ar": "T1003.001 عند استهداف lsass.",
+        "en": "T1003.001 when targeting lsass."
+      }
+    ]
+  },
+  "_ticket": {
+    "ar": "نبّه نظام المراقبة على استخدام أداة نظام مدمجة بطريقة غير معتادة مع إنشاء ملف جديد داخل مجلد النظام.",
+    "en": "Monitoring flagged an unusual use of a built-in system tool and a new file created inside the system folder."
+  }
+}

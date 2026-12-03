@@ -75,6 +75,13 @@ main{overflow:auto;min-width:0}
 .res.good{border-color:#1f4d3a;background:#0f2019}
 .res.bad{border-color:#4a2326;background:#2a1214}
 .score{margin-left:10px;color:var(--accent);text-transform:none;letter-spacing:0}
+.ticketline{margin-top:10px;color:var(--muted);font-size:13px;line-height:1.6}
+.drawer{position:fixed;right:18px;bottom:0;width:min(460px,92vw);z-index:20}
+.drawer-tab{display:block;margin-left:auto;background:var(--accent);color:#04161a;border:0;border-radius:10px 10px 0 0;padding:9px 16px;font-weight:700}
+.drawer-body{display:none;background:var(--panel);border:1px solid var(--line);border-bottom:0;max-height:62vh;overflow:auto;padding:12px 14px;box-shadow:0 -8px 24px #0008}
+.drawer.open .drawer-body{display:block}
+.q{margin-bottom:12px}
+.drawer .q textarea{min-height:42px}
 .stepbar{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;align-items:center}
 .stepbar .chip{cursor:pointer;color:var(--text)}
 .stepbar .chip.done{border-color:#1f4d3a;background:#0f2019}
@@ -85,6 +92,8 @@ main{overflow:auto;min-width:0}
 .home-btn{margin:12px 12px 0;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-weight:600;width:calc(100% - 24px)}
 .home-btn.active{border-color:var(--accent);color:var(--accent)}
 .brand{cursor:pointer}
+.lang-btn{margin:10px 12px 0;background:none;border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:5px 10px;font-size:12.5px;width:calc(100% - 24px)}
+.lang-btn:hover{color:var(--text);border-color:var(--accent)}
 .hero{display:grid;grid-template-columns:1.4fr 1fr;gap:14px;margin-top:16px}
 @media(max-width:1000px){.hero{grid-template-columns:1fr}}
 .featured{background:linear-gradient(135deg,#14303a,#121a23 70%);border:1px solid var(--accent)}
@@ -182,10 +191,11 @@ textarea:focus,input:focus,select:focus{outline:1px solid var(--accent);border-c
 <div class="app">
   <aside>
     <div class="brand" id="brand"><b>SOC Hunting Lab</b><span>Threat Hunting Dashboard</span></div>
-    <button class="home-btn" id="home">Home</button>
-    <button class="new-btn" id="newCase">+ New Case</button>
-    <button class="learn-btn" id="learn">Learn <span class="new-tag" id="learnTag" hidden>Start here</span></button>
-    <button class="stop-btn" id="stopAll">■ Stop</button>
+    <button class="lang-btn" id="lang" title="Language / اللغة">EN | عربي</button>
+    <button class="home-btn" id="home"></button>
+    <button class="new-btn" id="newCase"></button>
+    <button class="learn-btn" id="learn"><span id="learnTxt"></span> <span class="new-tag" id="learnTag" hidden></span></button>
+    <button class="stop-btn" id="stopAll"></button>
     <div class="cases" id="cases"></div>
     <div class="foot">
       <a class="who" href="https://cybers-sa.com" target="_blank" rel="noopener"><img src="logo.jpg" alt="Cybers_SA"><div><b>Cybers_SA</b><span>@Cybers_SA</span></div></a>
@@ -199,20 +209,89 @@ textarea:focus,input:focus,select:focus{outline:1px solid var(--accent);border-c
 </div>
 <div id="modal"></div>
 <script>
+
+/* ---------- language ---------- */
+let LANG = "ar"; try { LANG = localStorage.getItem("soc-lang") || "ar"; } catch(e) {}
+const TXT = {
+ home:{ar:"الرئيسية",en:"Home"}, newCase:{ar:"+ قضية جديدة",en:"+ New Case"}, learn:{ar:"دليل التعلم (Learn)",en:"Learn"},
+ stop:{ar:"■ إيقاف (Stop)",en:"■ Stop"}, startHere:{ar:"ابدأ هنا",en:"Start here"}, newTag:{ar:"جديد",en:"NEW"},
+ labCases:{ar:"قضايا المختبر",en:"Lab cases"}, myCases:{ar:"قضاياي",en:"My cases"},
+ myCasesHint:{ar:"استخدم «+ قضية جديدة» لتحليل ملفاتك الخاصة (.evtx أو .pcap أو .eml).",en:"Use + New Case to analyze your own .evtx, .pcap or .eml files."},
+ analyzed:{ar:"تم التحليل",en:"Analyzed"}, notAnalyzed:{ar:"لم تُحلَّل",en:"Not analyzed"},
+ level:{ar:"المستوى",en:"Level"}, evidence:{ar:"الأدلة",en:"Evidence"}, none:{ar:"لا يوجد",en:"none"},
+ consoleTitle:{ar:"مركز العمليات (SOC Console)",en:"SOC Console"},
+ consoleSub:{ar:"طابور قضاياك. اختر قضية، حقّق فيها، ثم سلّم تقريرك.",en:"Your case queue. Pick a case, investigate, and submit your report."},
+ kTotal:{ar:"إجمالي القضايا",en:"Total cases"}, kNew:{ar:"جديدة",en:"New"}, kProg:{ar:"قيد العمل",en:"In progress"}, kDone:{ar:"منتهية",en:"Resolved"},
+ sNew:{ar:"جديدة",en:"New"}, sProg:{ar:"قيد العمل",en:"In progress"}, sDone:{ar:"منتهية",en:"Resolved"},
+ minutes:{ar:"دقائق",en:"minutes"}, autoCheck:{ar:"إجابات تُصحَّح تلقائيًا",en:"Auto-checked answers"}, dlReport:{ar:"تقرير قابل للتحميل",en:"Downloadable report"},
+ featBlurb:{ar:"أبلغ قسم المالية عن بريد عاجل يبدو أنه من المدير التنفيذي. اكتشف من يقف خلفه وأغلق التذكرة بتقرير.",en:"The Finance team reported an urgent email that appears to come from the CEO. Find out who is really behind it and close the ticket with a report."},
+ startCase:{ar:"ابدأ هذه القضية",en:"Start this case"}, cont:{ar:"متابعة",en:"Continue"}, start:{ar:"ابدأ",en:"Start"}, review:{ar:"مراجعة",en:"Review"}, open:{ar:"فتح",en:"Open"},
+ how:{ar:"كيف تعمل؟",en:"How it works"},
+ how1:{ar:"اقرأ التذكرة",en:"Read the ticket"}, how1d:{ar:"كل قضية تبدأ بتذكرة من مستخدم أو تنبيه.",en:"Each case starts as a ticket from a user or an alert."},
+ how2:{ar:"حقّق في اللوحة",en:"Investigate in the dashboard"}, how2d:{ar:"افتح تبويبات الأدلة وأجب عن الأسئلة. كل إجابة تُفحص فورًا.",en:"Open the evidence tabs and answer the questions. Each answer is checked instantly."},
+ how3:{ar:"اكتب تقريرك ونزّله",en:"Write and download your report"}, how3d:{ar:"اكتب تقرير الحادثة بنفسك بحسب التعليمات ثم حمّله.",en:"Write the incident report yourself following the guide, then download it."},
+ readLearn:{ar:"اقرأ دليل Learn أولًا",en:"Read the Learn guide first"},
+ queue:{ar:"طابور القضايا",en:"Case queue"}, cTicket:{ar:"التذكرة",en:"Ticket"}, cCase:{ar:"القضية",en:"Case"}, cType:{ar:"النوع",en:"Type"}, cLevel:{ar:"المستوى",en:"Level"}, cStatus:{ar:"الحالة",en:"Status"}, cProgress:{ar:"التقدم",en:"Progress"},
+ nextRec:{ar:"القضية التالية المقترحة",en:"Next recommended"},
+ typeEvtx:{ar:"سجلات ويندوز",en:"Windows logs"}, typePcap:{ar:"شبكة",en:"Network"}, typeEmail:{ar:"بريد (Email)",en:"Email"}, typeCustom:{ar:"مخصصة",en:"Custom"}, typeLab:{ar:"قضية مختبر",en:"Lab case"},
+ stepQ:{ar:"1 · الأسئلة",en:"1 · Questions"}, stepI:{ar:"2 · المؤشرات (IOCs)",en:"2 · IOCs"}, stepR:{ar:"3 · التقرير",en:"3 · Report"},
+ questions:{ar:"الأسئلة",en:"Questions"}, yourAnswer:{ar:"إجابتك...",en:"Your answer..."}, check:{ar:"تحقق من الإجابة",en:"Check answer"},
+ writeFirst:{ar:"اكتب إجابتك أولًا",en:"Write your answer first"}, correct:{ar:"✅ إجابة صحيحة",en:"✅ Correct"}, incomplete:{ar:"❌ إجابة غير مكتملة",en:"❌ Not quite"},
+ correctN:{ar:"صحيحة",en:"correct"}, qPanel:{ar:"أسئلة القضية",en:"Case questions"},
+ nextIocs:{ar:"التالي: المؤشرات (IOCs) ←",en:"Next: IOCs →"}, nextReport:{ar:"التالي: اكتب تقريرك ←",en:"Next: write your report →"},
+ doneQ:{ar:"خلصت الأسئلة؟",en:"Finished the questions?"}, doneQd:{ar:"انتقل لتحديد حكم المؤشرات ثم اكتب تقريرك.",en:"Move on to rate the indicators, then write your report."},
+ ticket:{ar:"التذكرة",en:"Ticket"},
+ triage:{ar:"قرار الفرز (Triage)",en:"Triage decision"}, decision:{ar:"القرار",en:"Decision"}, decisionHint:{ar:"هل هذه حادثة حقيقية؟",en:"Is this a real incident?"}, severity:{ar:"الخطورة",en:"Severity"}, select:{ar:"اختر...",en:"Select..."},
+ report:{ar:"تقرير الحادثة",en:"Incident report"}, saved:{ar:"تم الحفظ",en:"Saved"}, autoSaved:{ar:"تُحفظ إجاباتك تلقائيًا",en:"Your answers are saved automatically"},
+ download:{ar:"تحميل التقرير",en:"Download report"},
+ guideTitle:{ar:"كيف تكتب تقريرك؟",en:"How to write your report"},
+ guideIntro:{ar:"اكتب التقرير بنفسك، فهو ما يطلبه فريقك. كن محددًا: أسماء الأجهزة، العناوين، والأوقات بتوقيت UTC. ثم راجعه قبل التحميل.",en:"Write the report yourself, it is what your team will read. Be specific: hostnames, addresses and times in UTC. Review it before you download."},
+ tabOverview:{ar:"نظرة عامة (Overview)",en:"Overview"}, tabAlerts:{ar:"تنبيهات Hayabusa",en:"Hayabusa Alerts"}, tabSigma:{ar:"كشوفات Sigma",en:"Sigma Detections"}, tabRaw:{ar:"الأحداث الخام (Raw Events)",en:"Raw Events"},
+ tabDns:{ar:"DNS",en:"DNS"}, tabConn:{ar:"الاتصالات (Connections)",en:"Connections"}, tabZeek:{ar:"سجلات Zeek",en:"Zeek Logs"}, tabEmail:{ar:"البريد (Email)",en:"Email"}, tabSearch:{ar:"البحث (Search)",en:"Search"}, tabIocs:{ar:"المؤشرات (IOCs)",en:"IOCs"}, tabInv:{ar:"التحقيق (Investigation)",en:"Investigation"},
+ stopConfirm:{ar:"إيقاف اللوحة وأي تحليل شغّال؟",en:"Stop the dashboard and all running analysis?"}, stopped:{ar:"تم إيقاف اللوحة",en:"Dashboard stopped"}, stopHow:{ar:"لتشغيلها من جديد نفّذ:",en:"To start it again run:"},
+ naTitle:{ar:"لم تُحلَّل هذه القضية بعد",en:"This case has not been analyzed yet"},
+ naBody:{ar:"اضغط «تحليل الأدلة» لتشغيل الأدوات على الأدلة.",en:"Click Analyze Evidence to run the tools on the evidence."},
+ naS1:{ar:"01 · التحليل",en:"01 · ANALYZE"}, naS1d:{ar:"شغّل أدوات الكشف على الأدلة بضغطة واحدة.",en:"Run the detection tools on the evidence with one click."},
+ naS2:{ar:"02 · الصيد",en:"02 · HUNT"}, naS2d:{ar:"راجع التنبيهات والأحداث الخام لمعرفة ما حدث.",en:"Review alerts, detections and raw events to find what happened."},
+ naS3:{ar:"03 · الأسئلة والتقرير",en:"03 · QUESTIONS AND REPORT"}, naS3d:{ar:"أجب عن الأسئلة من لوحة «أسئلة القضية» ثم اكتب تقريرك.",en:"Answer the questions in the Case questions panel, then write your report."},
+ analyze:{ar:"تحليل الأدلة",en:"Analyze Evidence"}, reanalyze:{ar:"إعادة التحليل",en:"Re-analyze"},
+ rTitle:{ar:"تقرير الحادثة",en:"Incident Report"}, rDate:{ar:"التاريخ",en:"Date"}, rQs:{ar:"أسئلة القضية",en:"Case questions"}, rReviewed:{ar:"المؤشرات المراجَعة",en:"Reviewed indicators"},
+};
+const tr = k => (TXT[k] || {})[LANG] || (TXT[k] || {}).en || k;
+const pick = o => (o && typeof o === "object") ? (o[LANG] || o.en || o.ar || "") : (o || "");
+const REPORT_I18N = {
+ summary:{l:{ar:"الملخص التنفيذي (Executive summary)",en:"Executive summary"},
+   h:{ar:"ثلاث جمل: ماذا حدث؟ من المتأثر؟ وما قرارك؟",en:"Three sentences: what happened, who is affected, and your verdict."},
+   p:{ar:"مثال: تم رصد ... على الجهاز ... بتاريخ ... بتوقيت UTC. المتأثر: ... القرار: ...",en:"Example: We detected ... on host ... on ... (UTC). Affected: ... Verdict: ..."}},
+ assets:{l:{ar:"الأجهزة والحسابات المتأثرة",en:"Affected hosts and accounts"},
+   h:{ar:"اذكر كل جهاز وحساب ظهر في الأدلة.",en:"List every host and account seen in the evidence."},
+   p:{ar:"مثال: الجهاز ... / الحساب ...",en:"Example: Host ... / Account ..."}},
+ timeline:{l:{ar:"الخط الزمني (Timeline، UTC)",en:"Timeline (UTC)"},
+   h:{ar:"أحداث مرتبة بالوقت، كل حدث في سطر.",en:"Events in time order, one per line."},
+   p:{ar:"مثال:\n2026-01-01 10:00 - حدث ...\n2026-01-01 10:05 - حدث ...",en:"Example:\n2026-01-01 10:00 - event ...\n2026-01-01 10:05 - event ..."}},
+ mitre:{l:{ar:"تقنيات MITRE ATT&CK",en:"MITRE ATT&CK techniques"},
+   h:{ar:"رقم التقنية واسمها.",en:"Technique ID and name."},
+   p:{ar:"مثال: T1566 - Phishing",en:"Example: T1566 - Phishing"}},
+ iocs:{l:{ar:"مؤشرات الاختراق (IOCs)",en:"Indicators of compromise (IOCs)"},
+   h:{ar:"العناوين والنطاقات والملفات والحسابات، كل مؤشر في سطر.",en:"IPs, domains, files, accounts. One indicator per line."},
+   p:{ar:"مثال:\n203.0.113.5\nexample-bad.com",en:"Example:\n203.0.113.5\nexample-bad.com"}},
+ recommendations:{l:{ar:"التوصيات",en:"Recommendations"},
+   h:{ar:"ما يجب فعله فورًا، ثم ما يمنع تكرار الحادثة.",en:"What to do now, then what prevents a repeat."},
+   p:{ar:"مثال: 1) احتواء ... 2) حظر ... 3) تحسين الكشف ...",en:"Example: 1) Contain ... 2) Block ... 3) Improve detection ..."}},
+};
+const REPORT = Object.keys(REPORT_I18N);
+const DEC_AR = {"True Positive":"إيجابي حقيقي (True Positive)","Benign True Positive":"إيجابي حقيقي سليم (Benign True Positive)","False Positive":"إنذار كاذب (False Positive)","Needs escalation":"يحتاج تصعيدًا (Needs escalation)"};
+const SEV_AR = {"Critical":"حرجة (Critical)","High":"عالية (High)","Medium":"متوسطة (Medium)","Low":"منخفضة (Low)"};
+const VERD_AR = {"Malicious":"خبيث (Malicious)","Suspicious":"مشبوه (Suspicious)","Benign":"سليم (Benign)"};
+const optLabel = (map, x) => x ? (LANG === "ar" && map[x] ? map[x] : x) : tr("select");
+
 const LEVELS = ["critical","high","medium","low","informational"];
 const LEVEL_NAME = {critical:"Critical",high:"High",medium:"Medium",low:"Low",informational:"Info"};
 const CASE_EN = {"case-08":"Password Phishing","case-09":"Overdue Invoice","case-10":"Employee Report","case-11":"Message from the CEO","case-01":"Log Clearing","case-02":"Password Spraying","case-03":"Remote Execution","case-04":"Logon Screen Backdoor","case-05":"Process Memory Dump","case-06":"Domain Credential Theft","case-07":"Covert C2 Channel"};
 const LEVEL_EN = {"مبتدئ":"Beginner","متوسط":"Intermediate","متقدم":"Advanced"};
-const REPORT = [
-  ["summary","Executive summary","What happened, in a few lines"],
-  ["assets","Affected hosts and accounts",""],
-  ["timeline","Timeline (UTC)","Key events in order"],
-  ["mitre","MITRE ATT&CK techniques","e.g. T1003.006"],
-  ["iocs","Indicators of compromise (IOCs)","IPs, domains, files, hashes, accounts"],
-  ["recommendations","Recommendations","Containment, eradication and detection improvements"],
-];
-const caseTitle = c => CASE_EN[c.id] || c.title;
-const caseLevel = c => LEVEL_EN[c.level] || c.level;
+
+const caseTitle = c => LANG === "en" ? (CASE_EN[c.id] || c.title) : (c.title || "").replace(/^القضية\s*\d+\s*:\s*/, "");
+const caseLevel = c => LANG === "en" ? (LEVEL_EN[c.level] || c.level) : c.level;
 const state = { cases: [], current: null, data: null, tab: "overview", filter: new Set(LEVELS), q: "", open: null, limit: 300, eid: "", raw: {}, zlog: "", runLog: "" };
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -250,22 +329,23 @@ async function loadCases(select){
 function renderCases(){
   const item = c => `<button class="case-btn ${state.current===c.id?"active":""}" data-id="${c.id}">
       <span class="num">${esc(c.id.toUpperCase())}</span>
-      <span class="t">${esc(caseTitle(c))}${c.id==="case-11"?` <span class="new-tag">NEW</span>`:""}</span>
-      <span class="meta"><span class="dot ${c.analyzed?"on":""}"></span>${c.analyzed?"Analyzed":"Not analyzed"} · ${esc(caseLevel(c))}</span>
+      <span class="t">${esc(caseTitle(c))}${c.id==="case-11"?` <span class="new-tag">${tr("newTag")}</span>`:""}</span>
+      <span class="meta"><span class="dot ${c.analyzed?"on":""}"></span>${c.analyzed?tr("analyzed"):tr("notAnalyzed")} · ${esc(caseLevel(c))}</span>
     </button>`;
   const lab = state.cases.filter(c=>!c.custom).sort((a,b)=>(b.id==="case-11")-(a.id==="case-11")), mine = state.cases.filter(c=>c.custom);
-  $("#cases").innerHTML = `<div class="group">Lab cases</div>${lab.map(item).join("")}
-    <div class="group">My cases</div>${mine.length ? mine.map(item).join("") : `<div class="count" style="padding:0 12px">Use <b>+ New Case</b> to analyze your own .evtx, .pcap or .eml files.</div>`}`;
+  $("#cases").innerHTML = `<div class="group">${tr("labCases")}</div>${lab.map(item).join("")}
+    <div class="group">${tr("myCases")}</div>${mine.length ? mine.map(item).join("") : `<div class="count" style="padding:0 12px">${tr("myCasesHint")}</div>`}`;
   document.querySelectorAll(".case-btn").forEach(b => b.onclick = () => selectCase(b.dataset.id));
 }
 let learnHtml = null;
 
-const KIND = c => [c.has_evtx && "Windows logs", c.has_pcap && "Network", c.has_email && "Email"].filter(Boolean).join(" + ") || (c.custom ? "Custom" : "Lab case");
+const KIND = c => [c.has_evtx && tr("typeEvtx"), c.has_pcap && tr("typePcap"), c.has_email && tr("typeEmail")].filter(Boolean).join(" + ") || (c.custom ? tr("typeCustom") : tr("typeLab"));
 const MINUTES = {"case-11": 10};
-const LEVEL_C = {"Beginner":"var(--low)","Intermediate":"var(--medium)","Advanced":"var(--high)"};
+const LEVEL_C = {"مبتدئ":"var(--low)","متوسط":"var(--medium)","متقدم":"var(--high)"};
 const caseStatus = c => { const p = c.progress || {}; return p.reported ? "Resolved" : (p.started ? "Progress" : "New"); };
-const statusLabel = s => s === "Progress" ? "In progress" : s;
+const statusLabel = s => s === "Progress" ? tr("sProg") : (s === "Resolved" ? tr("sDone") : tr("sNew"));
 async function showHome(){
+  { const dr = $("#drawer"); if (dr) dr.remove(); }
   state.view = "home"; state.current = null; history.replaceState(null, "", "#home");
   state.cases = await api("/api/cases");
   renderCases(); $("#learn").classList.remove("active"); $("#home").classList.add("active");
@@ -276,37 +356,39 @@ async function showHome(){
   const next = all.find(c => caseStatus(c) !== "Resolved" && c.id === "case-11") || all.find(c => caseStatus(c) !== "Resolved");
   const seen = (() => { try { return !!localStorage.getItem("soc-learn-seen"); } catch(e) { return true; } })();
   const kpi = (v, l, c) => `<div class="kpi" style="--c:${c}"><div class="v" style="font-size:26px">${v}</div><div class="l">${l}</div></div>`;
-  $("#head").innerHTML = `<div class="head-row"><div><h1>SOC Console</h1><div class="sub"><span>Your case queue. Pick a case, investigate, and submit your report.</span></div></div></div>`;
+  $("#head").innerHTML = `<div class="head-row"><div><h1>${tr("consoleTitle")}</h1><div class="sub"><span>${tr("consoleSub")}</span></div></div></div>`;
   const rows = [...all].sort((a,b) => (b.id==="case-11") - (a.id==="case-11") || a.id.localeCompare(b.id));
+  const lvlC = c => LEVEL_C[c.level] || "var(--informational)";
   $("#content").innerHTML = `
-    <div class="grid kpis">${kpi(all.length, "Total cases", "var(--accent)")}${kpi(n("New"), "New", "var(--high)")}${kpi(n("Progress"), "In progress", "var(--medium)")}${kpi(n("Resolved"), "Resolved", "#4fc98a")}</div>
+    <div class="grid kpis">${kpi(all.length, tr("kTotal"), "var(--accent)")}${kpi(n("New"), tr("kNew"), "var(--high)")}${kpi(n("Progress"), tr("kProg"), "var(--medium)")}${kpi(n("Resolved"), tr("kDone"), "#4fc98a")}</div>
     <div class="hero">
-      ${fresh ? `<div class="card featured"><span class="new-tag" style="margin:0">NEW</span>
+      ${fresh ? `<div class="card featured" dir="auto"><span class="new-tag" style="margin:0">${tr("newTag")}</span>
         <h2>${esc(fresh.id.toUpperCase())}: ${esc(caseTitle(fresh))}</h2>
-        <p>The Finance team reported an urgent email that appears to come from the CEO. Find out who is really behind it and close the ticket with a report.</p>
-        <div class="pills"><span class="pill">${MINUTES[fresh.id]} minutes</span><span class="pill">${esc(caseLevel(fresh))}</span><span class="pill">${esc(KIND(fresh))}</span><span class="pill">Auto-checked answers</span><span class="pill">Downloadable report</span></div>
-        <button class="btn" data-open="${fresh.id}">${caseStatus(fresh)==="New" ? "Start this case" : "Continue"}</button></div>` : ""}
-      <div class="card"><h3>How it works</h3><ol class="route">
-        <li><span class="n">1</span><div><b>Read the ticket</b><span>Each case starts as a ticket from a user or an alert.</span></div></li>
-        <li><span class="n">2</span><div><b>Investigate in the dashboard</b><span>Open the evidence tabs and answer the questions. Each answer is checked instantly.</span></div></li>
-        <li><span class="n">3</span><div><b>Write and download your report</b><span>A draft is prepared from your answers. Review it and download.</span></div></li>
-      </ol>${seen ? "" : `<div class="toolbar mt"><button class="btn ghost" id="goLearn">Read the Learn guide first</button></div>`}</div>
+        <p>${tr("featBlurb")}</p>
+        <div class="pills"><span class="pill">${MINUTES[fresh.id]} ${tr("minutes")}</span><span class="pill">${esc(caseLevel(fresh))}</span><span class="pill">${esc(KIND(fresh))}</span><span class="pill">${tr("autoCheck")}</span><span class="pill">${tr("dlReport")}</span></div>
+        <button class="btn" data-open="${fresh.id}">${caseStatus(fresh)==="New" ? tr("startCase") : tr("cont")}</button></div>` : ""}
+      <div class="card" dir="auto"><h3>${tr("how")}</h3><ol class="route">
+        <li><span class="n">1</span><div><b>${tr("how1")}</b><span>${tr("how1d")}</span></div></li>
+        <li><span class="n">2</span><div><b>${tr("how2")}</b><span>${tr("how2d")}</span></div></li>
+        <li><span class="n">3</span><div><b>${tr("how3")}</b><span>${tr("how3d")}</span></div></li>
+      </ol>${seen ? "" : `<div class="toolbar mt"><button class="btn ghost" id="goLearn">${tr("readLearn")}</button></div>`}</div>
     </div>
-    <div class="section-title">Case queue</div>
-    <div class="wrap"><table><thead><tr><th>Ticket</th><th>Case</th><th>Type</th><th>Level</th><th>Status</th><th>Progress</th><th></th></tr></thead><tbody>
+    <div class="section-title">${tr("queue")}</div>
+    <div class="wrap"><table><thead><tr><th>${tr("cTicket")}</th><th>${tr("cCase")}</th><th>${tr("cType")}</th><th>${tr("cLevel")}</th><th>${tr("cStatus")}</th><th>${tr("cProgress")}</th><th></th></tr></thead><tbody>
       ${rows.map(c => { const s = caseStatus(c), p = c.progress || {}, pct = p.total ? Math.round(p.answered / p.total * 100) : (s==="Resolved"?100:0);
-        return `<tr class="r" data-open="${c.id}"><td class="mono">${esc(c.id.toUpperCase())}${c.id==="case-11" ? ` <span class="new-tag">NEW</span>` : ""}</td>
+        return `<tr class="r" data-open="${c.id}"><td class="mono">${esc(c.id.toUpperCase())}${c.id==="case-11" ? ` <span class="new-tag">${tr("newTag")}</span>` : ""}</td>
         <td>${esc(caseTitle(c))}</td><td>${esc(KIND(c))}</td>
-        <td><span class="badge" style="--c:${LEVEL_C[caseLevel(c)] || "var(--informational)"}">${esc(caseLevel(c))}</span></td>
+        <td><span class="badge" style="--c:${lvlC(c)}">${esc(caseLevel(c))}</span></td>
         <td><span class="st ${s}">${statusLabel(s)}</span></td>
         <td><div class="qbar"><i style="width:${pct}%"></i></div></td>
-        <td><button class="btn ghost" data-open="${c.id}">${s==="New" ? "Start" : (s==="Resolved" ? "Review" : "Continue")}</button></td></tr>`; }).join("")}
+        <td><button class="btn ghost" data-open="${c.id}">${s==="New" ? tr("start") : (s==="Resolved" ? tr("review") : tr("cont"))}</button></td></tr>`; }).join("")}
     </tbody></table></div>
-    ${next ? `<div class="card next"><div class="ar"><b>Next recommended</b><br><span class="count">${esc(next.id.toUpperCase())}: ${esc(caseTitle(next))}</span></div><button class="btn" data-open="${next.id}">Open</button></div>` : ""}`;
+    ${next ? `<div class="card next" dir="auto"><div><b>${tr("nextRec")}</b><br><span class="count">${esc(next.id.toUpperCase())}: ${esc(caseTitle(next))}</span></div><button class="btn" data-open="${next.id}">${tr("open")}</button></div>` : ""}`;
   document.querySelectorAll("[data-open]").forEach(b => b.onclick = e => { e.stopPropagation(); selectCase(b.dataset.open); });
   if ($("#goLearn")) $("#goLearn").onclick = showLearn;
 }
 async function showLearn(){
+  { const dr = $("#drawer"); if (dr) dr.remove(); }
   state.view = "learn"; state.current = null; history.replaceState(null, "", "#learn");
   try { localStorage.setItem("soc-learn-seen", "1"); } catch(e) {}
   $("#learnTag").hidden = true;
@@ -330,12 +412,12 @@ async function selectCase(id){
   render();
 }
 function tabsFor(d){
-  const t = [["overview","Overview"]];
-  if (d.has_evtx) t.push(["alerts","Hayabusa Alerts"],["sigma","Sigma Detections"],["raw","Raw Events"]);
-  if (d.has_pcap) t.push(["dns","DNS"],["conn","Connections"],["zeek","Zeek Logs"]);
-  if (d.has_email) t.push(["email","Email"]);
-  if (d.has_evtx || d.has_pcap) t.push(["search","Search"]);
-  t.push(["iocs","IOCs"],["investigation","Investigation"]);
+  const t = [["overview",tr("tabOverview")]];
+  if (d.has_evtx) t.push(["alerts",tr("tabAlerts")],["sigma",tr("tabSigma")],["raw",tr("tabRaw")]);
+  if (d.has_pcap) t.push(["dns",tr("tabDns")],["conn",tr("tabConn")],["zeek",tr("tabZeek")]);
+  if (d.has_email) t.push(["email",tr("tabEmail")]);
+  if (d.has_evtx || d.has_pcap) t.push(["search",tr("tabSearch")]);
+  t.push(["iocs",tr("tabIocs")],["investigation",tr("tabInv")]);
   if (!d.has_evtx && !d.has_pcap) t.shift();
   return t;
 }
@@ -343,22 +425,27 @@ function tabsFor(d){
 /* ---------- layout ---------- */
 function render(){
   const d = state.data;
+  { const dr = $("#drawer"); if (dr) dr.remove(); setTimeout(() => { if (state.view === "case" && state.data === d) mountDrawer(d); }, 0); }
   const tools = [d.has_evtx && "Hayabusa + Chainsaw", d.has_pcap && "Zeek"].filter(Boolean).join(" and ");
   $("#head").innerHTML = `
     <div class="head-row">
       <div><h1>${esc(d.id.toUpperCase())}: ${esc(caseTitle(d))}</h1>
-        <div class="sub"><span>Level: ${esc(caseLevel(d))}</span><span>Evidence: ${d.evidence.map(e=>`<code>${esc(e)}</code>`).join(" ") || "none"}</span></div></div>
+        <div class="sub"><span>${tr("level")}: ${esc(caseLevel(d))}</span><span>${tr("evidence")}: ${d.evidence.map(e=>`<code>${esc(e)}</code>`).join(" ") || tr("none")}</span></div></div>
       <div class="actions">
         ${d.custom ? `<button class="btn danger" id="del">Delete case</button>` : ""}
-        ${d.evidence.length && (d.has_evtx || d.has_pcap) ? `<button class="btn" id="run">${d.analyzed ? "Re-analyze" : "Analyze Evidence"}</button>` : ""}
+        ${d.evidence.length && (d.has_evtx || d.has_pcap) ? `<button class="btn" id="run">${d.analyzed ? tr("reanalyze") : tr("analyze")}</button>` : ""}
       </div>
     </div>
     <div class="tabs">${tabsFor(d).map(([k,v])=>`<button class="tab ${state.tab===k?"active":""}" data-t="${k}">${v}</button>`).join("")}</div>`;
-  if ((d.steps||[]).length){
-    const n = d.notes || {}, tot = (d.checkable||[]).length;
-    const done = {questions: tot && d.checkable.every(k => n["ok"+k]), iocs: Object.values(n.ioc_verdicts||{}).some(Boolean), report: !!(n.summary||"").trim()};
-    $("#head").insertAdjacentHTML("beforeend", `<div class="stepbar">${d.steps.map(s => `<button class="chip ${done[s.done]?"done":""} ${state.tab===s.tab?"cur":""}" data-go="${s.tab}">${done[s.done]?"✅ ":""}${esc(s.label)}</button>`).join("")}</div>`);
+  if ((d.qlist||[]).length){
+    const n = d.notes || {};
+    const done = {q: d.qlist.every(x => n["ok"+x.n]), i: Object.values(n.ioc_verdicts||{}).some(Boolean), r: !!(n.summary||"").trim()};
+    const first = tabsFor(d)[0][0];
+    const steps = [["q",tr("stepQ"),first],["i",tr("stepI"),"iocs"],["r",tr("stepR"),"investigation"]];
+    $("#head").insertAdjacentHTML("beforeend", `<div class="stepbar">${steps.map(([k,l,tb]) => `<button class="chip ${done[k]?"done":""} ${state.tab===tb?"cur":""}" data-go="${tb}">${done[k]?"✅ ":""}${esc(l)}</button>`).join("")}</div>`);
     document.querySelectorAll(".stepbar .chip").forEach(b => b.onclick = () => { state.tab = b.dataset.go; state.open = null; state.q = ""; render(); });
+    const tk = pick(d.ticket);
+    if (tk) $("#head").insertAdjacentHTML("beforeend", `<div class="ticketline" dir="${LANG==="ar"?"rtl":"ltr"}">🎫 <b>${esc(d.id.toUpperCase())}</b> · ${esc(tk)}</div>`);
   }
   document.querySelectorAll(".tab").forEach(b => b.onclick = () => { state.tab = b.dataset.t; state.open = null; state.q = ""; state.limit = 300; render(); });
   if ($("#run")) $("#run").onclick = runAnalysis;
@@ -368,11 +455,11 @@ function render(){
   if (!tabsFor(d).some(([k]) => k === state.tab)) state.tab = tabsFor(d)[0][0];
   if (state.tab === "investigation") return renderInvestigation(c, d);
   if (!d.analyzed && state.tab !== "raw"){
-    c.innerHTML = log + `<div class="empty"><b>This case has not been analyzed yet</b>Click <strong>Analyze Evidence</strong> to run ${tools || "the tools"} on the evidence.
+    c.innerHTML = log + `<div class="empty" dir="auto"><b>${tr("naTitle")}</b>${tr("naBody")}
       <div class="steps">
-        <div class="step"><div class="n">01 · ANALYZE</div>Run the detection tools on the evidence with one click.</div>
-        <div class="step"><div class="n">02 · HUNT</div>Review alerts, detections and raw events to find what happened.</div>
-        <div class="step"><div class="n">03 · REPORT</div>Answer the questions and write the incident report in the Investigation tab.</div>
+        <div class="step"><div class="n">${tr("naS1")}</div>${tr("naS1d")}</div>
+        <div class="step"><div class="n">${tr("naS2")}</div>${tr("naS2d")}</div>
+        <div class="step"><div class="n">${tr("naS3")}</div>${tr("naS3d")}</div>
       </div></div>`;
     return;
   }
@@ -618,78 +705,72 @@ const VERDICTS = ["", "Malicious", "Suspicious", "Benign"];
 const DECISIONS = ["", "True Positive", "Benign True Positive", "False Positive", "Needs escalation"];
 const SEVERITIES = ["", "Critical", "High", "Medium", "Low"];
 
-function getQs(d){
-  const s = parseReadme(d.readme || "").find(x => x.title.includes("الأسئلة"));
-  return s ? parseQuestions(s.lines) : [];
-}
-function qWidget(d, i, q){
-  const chk = (d.checkable||[]).includes(i+1), notes = d.notes || {};
-  const ok = notes["ok"+(i+1)];
-  return `<div class="q"><div class="qt ar"><span class="qn">${i+1}.</span>${q.split("\n").map(mdInline).join("<br>")}</div>
-    <textarea data-k="q${i+1}" placeholder="Your answer..." dir="auto" rows="1">${esc(notes["q"+(i+1)]||"")}</textarea>
-    ${chk ? `<div class="toolbar"><button class="btn ghost" data-c="${i}">Check answer</button></div>` : ""}
-    <div class="res ar ${ok?"good":""}" id="res${i}" ${ok?"":"hidden"}>${ok?"✅ إجابة صحيحة":""}</div></div>`;
+function qWidget(d, x){
+  const notes = d.notes || {}, ok = notes["ok"+x.n];
+  return `<div class="q"><div class="qt" dir="auto"><span class="qn">${x.n}.</span>${esc(pick(x.q))}</div>
+    <textarea data-k="q${x.n}" placeholder="${esc(tr("yourAnswer"))}" dir="auto" rows="1">${esc(notes["q"+x.n]||"")}</textarea>
+    <div class="toolbar"><button class="btn ghost" data-c="${x.n}">${tr("check")}</button></div>
+    <div class="res ${ok?"good":""}" id="res${x.n}" dir="auto" ${ok?"":"hidden"}>${ok?tr("correct"):""}</div></div>`;
 }
 function bindQ(root, d){
   d.notes = d.notes || {}; const notes = d.notes;
-  const upScore = () => { const el = $("#score"), n = (d.checkable||[]).length; if (!el || !n) return; el.textContent = `${d.checkable.filter(k => notes["ok"+k]).length}/${n} correct`; };
+  const upScore = () => { const el = $("#score"), n = (d.qlist||[]).length; if (!n) return; const k = d.qlist.filter(x => notes["ok"+x.n]).length; if (el) el.textContent = `${k}/${n} ${tr("correctN")}`; const dt = $("#drawerScore"); if (dt) dt.textContent = `${k}/${n}`; };
   root.querySelectorAll("textarea[data-k^=q]").forEach(el => el.oninput = () => { notes[el.dataset.k] = el.value; saveNotes(d); });
   root.querySelectorAll("button[data-c]").forEach(b => b.onclick = async () => {
-    const i = +b.dataset.c, a = notes["q"+(i+1)] || "", el = $("#res"+i);
+    const n = +b.dataset.c, a = notes["q"+n] || "", el = root.querySelector("#res"+n);
     el.hidden = false;
-    if (!a.trim()){ el.className = "res ar"; el.textContent = "اكتب إجابتك أولًا"; return; }
-    const n = (notes["try"+(i+1)] || 0) + 1;
-    const r = await (await fetch(`/api/check?id=${d.id}`, {method:"POST", body: JSON.stringify({q:i+1, answer:a, attempt:n})})).json();
+    if (!a.trim()){ el.className = "res"; el.textContent = tr("writeFirst"); return; }
+    const tries = (notes["try"+n] || 0) + 1;
+    const r = await (await fetch(`/api/check?id=${d.id}`, {method:"POST", body: JSON.stringify({q:n, answer:a, attempt:tries})})).json();
     if (r.error) return;
-    notes["try"+(i+1)] = n; notes["ok"+(i+1)] = r.correct; saveNotes(d);
-    el.className = "res ar " + (r.correct ? "good" : "bad");
-    el.innerHTML = r.correct ? "✅ إجابة صحيحة" : "❌ إجابة غير مكتملة" + (r.hint ? `<br>💡 ${esc(r.hint)}` : "");
+    notes["try"+n] = tries; notes["ok"+n] = r.correct; saveNotes(d);
+    el.className = "res " + (r.correct ? "good" : "bad");
+    el.innerHTML = r.correct ? tr("correct") : tr("incomplete") + (r.hint ? `<br>💡 ${esc(pick(r.hint))}` : "");
     upScore();
   });
   upScore();
 }
-
+function mountDrawer(d){
+  const old = $("#drawer"); if (old) old.remove();
+  const list = (d.qlist||[]).filter(x => x.anchor === "drawer");
+  if (!list.length) return;
+  const open = state.drawerOpen !== false;
+  const el = document.createElement("div"); el.id = "drawer"; el.className = "drawer" + (open ? " open" : "");
+  el.innerHTML = `<button class="drawer-tab" id="drawerToggle">📝 ${tr("qPanel")} <span id="drawerScore"></span></button>
+    <div class="drawer-body" dir="auto">${list.map(x => qWidget(d, x)).join("")}
+    <div class="toolbar mt"><button class="btn" id="drawerNext">${tr("nextIocs")}</button></div></div>`;
+  document.body.appendChild(el);
+  $("#drawerToggle").onclick = () => { state.drawerOpen = !el.classList.contains("open"); el.classList.toggle("open"); };
+  $("#drawerNext").onclick = () => { state.tab = "iocs"; render(); };
+  bindQ(el, d);
+}
 function renderInvestigation(c, d){
-  const secs = parseReadme(d.readme || "");
-  const scenario = secs.find(s => s.title.includes("السيناريو"));
-  const qsec = secs.find(s => s.title.includes("الأسئلة"));
-  const qs = qsec ? parseQuestions(qsec.lines) : [];
-  const ssec = secs.find(s => s.title.includes("ابدأ من هنا"));
-  const hsec = secs.find(s => s.title.includes("تلميحات"));
-  const hints = hsec ? parseQuestions(hsec.lines) : [];
   d.notes = d.notes || {};
   const notes = d.notes;
-  const scenarioText = scenario ? scenario.lines.join(" ").trim() : d.description;
-  const opt = (list, v) => list.map(x => `<option value="${esc(x)}" ${x===v?"selected":""}>${x || "Select..."}</option>`).join("");
-  const guide = (d.guide||[]).length ? `<div class="card guide ar"><details ${notes.summary ? "" : "open"}><summary>كيف تكتب تقريرك؟</summary>
-      ${notes.drafted ? `<p>✅ جهزنا مسودة من إجاباتك. راجع كل خانة وعدّلها بكلماتك.</p>` : ""}
-      <ul>${d.guide.map(g => `<li><b>${esc(g.field)}:</b> ${esc(g.tip)}</li>`).join("")}</ul></details></div>` : "";
+  const ar = LANG === "ar";
+  const opt = (list, v, map) => list.map(x => `<option value="${esc(x)}" ${x===v?"selected":""}>${esc(optLabel(map, x))}</option>`).join("");
   c.innerHTML = `
-    ${guide}
-    ${scenarioText ? `<div class="card"><h3>Scenario</h3><div class="${scenario?"ar":""}" dir="auto">${mdInline(scenarioText)}</div></div>` : ""}
-    ${ssec ? `<div class="card mt"><h3>Start here</h3><div class="ar">${mdBlock(ssec.lines)}</div></div>` : ""}
-    ${qs.some((q,i)=>!(d.anchors||{})[i+1]) ? `<div class="section-title">Questions <span class="score" id="score"></span></div>${qs.map((q,i)=>(d.anchors||{})[i+1] ? "" : qWidget(d,i,q)).join("")}` : ""}
-    ${hints.length ? `<div class="section-title">Hints</div><div class="card">${hints.map((h,i)=>`<div class="hint ar"><button data-h="${i}">Show hint ${i+1}</button><div hidden>${mdInline(h)}</div></div>`).join("")}</div>` : ""}
-    <div class="section-title">Triage decision</div>
+    <div class="card guide" dir="auto"><details ${(notes.summary||"").trim() ? "" : "open"}><summary>${tr("guideTitle")}</summary>
+      <p>${tr("guideIntro")}</p>
+      <ul>${REPORT.map(k => `<li><b>${esc(pick(REPORT_I18N[k].l))}:</b> ${esc(pick(REPORT_I18N[k].h))}</li>`).join("")}</ul></details></div>
+    <div class="section-title">${tr("triage")}</div>
     <div class="grid two">
-      <div class="field"><label>Decision<small>Is this a real incident?</small></label><select class="select" data-k="decision" style="width:100%">${opt(DECISIONS, notes.decision||"")}</select></div>
-      <div class="field"><label>Severity</label><select class="select" data-k="severity" style="width:100%">${opt(SEVERITIES, notes.severity||"")}</select></div>
+      <div class="field"><label>${tr("decision")}<small>${tr("decisionHint")}</small></label><select class="select" data-k="decision" style="width:100%">${opt(DECISIONS, notes.decision||"", DEC_AR)}</select></div>
+      <div class="field"><label>${tr("severity")}</label><select class="select" data-k="severity" style="width:100%">${opt(SEVERITIES, notes.severity||"", SEV_AR)}</select></div>
     </div>
-    <div class="section-title">Incident report</div>
-    <div class="grid">${REPORT.map(([k,l,h])=>`<div class="field"><label>${l}${h?`<small>${h}</small>`:""}</label>
-      <textarea data-k="${k}" dir="auto" style="min-height:${k==="timeline"||k==="summary"?110:72}px">${esc(notes[k]||"")}</textarea></div>`).join("")}</div>
-    <div class="toolbar mt"><button class="btn" id="dl">Download report</button><span class="save" id="saved">${Object.keys(notes).length ? "Saved" : "Your answers are saved automatically"}</span></div>`;
-  bindQ(c, d);
-  c.querySelectorAll(".hint button").forEach(b => b.onclick = () => { b.hidden = true; b.nextElementSibling.hidden = false; });
+    <div class="section-title">${tr("report")}</div>
+    <div class="grid">${REPORT.map(k=>`<div class="field"><label>${esc(pick(REPORT_I18N[k].l))}<small>${esc(pick(REPORT_I18N[k].h))}</small></label>
+      <textarea data-k="${k}" dir="auto" placeholder="${esc(pick(REPORT_I18N[k].p))}" style="min-height:${k==="timeline"||k==="summary"?120:84}px">${esc(notes[k]||"")}</textarea></div>`).join("")}</div>
+    <div class="toolbar mt"><button class="btn" id="dl">${tr("download")}</button><span class="save" id="saved">${Object.keys(notes).length ? tr("saved") : tr("autoSaved")}</span></div>`;
   c.querySelectorAll("textarea,select").forEach(el => el[el.tagName === "SELECT" ? "onchange" : "oninput"] = () => { notes[el.dataset.k] = el.value; saveNotes(d); });
   $("#dl").onclick = () => {
-    const L = [`# Incident Report: ${d.id.toUpperCase()} ${caseTitle(d)}`, "", `- Evidence: ${d.evidence.join(", ")}`, `- Date: ${new Date().toISOString().slice(0,10)}`,
-      `- Decision: ${notes.decision || "-"}`, `- Severity: ${notes.severity || "-"}`, ""];
-    for (const [k,l] of REPORT){ L.push(`## ${l}`, "", notes[k] || "-", ""); }
+    const L = [`# ${tr("rTitle")}: ${d.id.toUpperCase()} ${caseTitle(d)}`, "", `- ${tr("evidence")}: ${d.evidence.join(", ")}`, `- ${tr("rDate")}: ${new Date().toISOString().slice(0,10)}`,
+      `- ${tr("decision")}: ${notes.decision || "-"}`, `- ${tr("severity")}: ${notes.severity || "-"}`, ""];
+    for (const k of REPORT){ L.push(`## ${pick(REPORT_I18N[k].l)}`, "", notes[k] || "-", ""); }
     const iv = notes.ioc_verdicts || {};
     const reviewed = (d.iocs || []).filter(i => iv[i.type + "|" + i.value]);
-    if (reviewed.length){ L.push("## Reviewed indicators", "", "| Type | Value | Verdict |", "| --- | --- | --- |"); reviewed.forEach(i => L.push(`| ${i.type} | \`${i.value}\` | ${iv[i.type + "|" + i.value]} |`)); L.push(""); }
-    if (qs.length){ L.push("## Case questions", ""); qs.forEach((q,i)=>{ L.push(`**${i+1}. ${q.replace(/\n/g," ")}**`, "", notes["q"+(i+1)] || "-", ""); }); }
+    if (reviewed.length){ L.push(`## ${tr("rReviewed")}`, "", "| Type | Value | Verdict |", "| --- | --- | --- |"); reviewed.forEach(i => L.push(`| ${i.type} | \`${i.value}\` | ${iv[i.type + "|" + i.value]} |`)); L.push(""); }
+    if ((d.qlist||[]).length){ L.push(`## ${tr("rQs")}`, ""); d.qlist.forEach(x => { L.push(`**${x.n}. ${pick(x.q)}** ${notes["ok"+x.n] ? "✅" : ""}`, "", notes["q"+x.n] || "-", ""); }); }
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([L.join("\n")], {type:"text/markdown"}));
     a.download = `${d.id}-incident-report.md`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
@@ -701,7 +782,7 @@ const authBadge = (k, v) => { const c = v === "pass" ? "var(--ok)" : (v === "fai
 const dom = a => (a || "").split("@").pop();
 function renderEmail(box, d){
   d.notes = d.notes || {};
-  const qs = getQs(d), at = a => qs.map((q,i)=>(d.anchors||{})[i+1]===a ? qWidget(d,i,q) : "").join("");
+  const at = a => (d.qlist||[]).filter(x => x.anchor === a).map(x => qWidget(d, x)).join("");
   box.innerHTML = (d.emails || []).map(m => {
     const replyDiff = m.reply_addr && dom(m.reply_addr) !== dom(m.from_addr);
     const retDiff = m.return_addr && dom(m.return_addr) !== dom(m.from_addr);
@@ -733,26 +814,22 @@ function renderEmail(box, d){
     </tbody></table></div>` : `<div class="count">No links</div>`}
     ${m.images.length ? `<div class="section-title">Remote images (${m.images.length})</div><div class="wrap"><table><thead><tr><th>Source</th><th>Size</th></tr></thead><tbody>
       ${m.images.map(i=>`<tr><td class="mono" style="word-break:break-all;white-space:normal">${esc(i.src)}</td><td class="mono">${esc((i.width||"?") + "×" + (i.height||"?"))}</td></tr>`).join("")}</tbody></table></div>` : ""}
+    ${at("links")}
     <div class="section-title">Attachments (${m.attachments.length})</div>
     ${m.attachments.length ? m.attachments.map(a=>`<div class="card" style="margin-bottom:10px"><div class="kv">
       <span class="k">Name</span><span class="v">${esc(a.name)}</span><span class="k">Type</span><span class="v">${esc(a.type)}</span>
       <span class="k">Size</span><span class="v">${a.size} bytes</span><span class="k">MD5</span><span class="v">${a.md5}</span>
       <span class="k">SHA1</span><span class="v">${a.sha1}</span><span class="k">SHA256</span><span class="v">${a.sha256}</span></div></div>`).join("") : `<div class="count">No attachments</div>`}
+    ${at("attach")}
     <div class="section-title">Body (plain text)</div>
     <div class="log" style="max-height:none;font-family:Inter,sans-serif;font-size:13px">${esc(m.text || "(no plain text part)")}</div>
     ${at("body")}
     <details class="mt"><summary class="count" style="cursor:pointer">All headers (${m.headers.length})</summary>
       <div class="card mt">${kvBlock(m.headers)}</div></details>`;
   }).join(`<hr style="border:0;border-top:1px solid var(--line);margin:28px 0">`);
-  if ((d.steps||[]).length){
-    box.insertAdjacentHTML("beforeend", `<div class="card next"><div class="ar"><b>خلصت الأسئلة؟</b><br><span class="count">سنجهز لك مسودة التقرير من إجاباتك، وتراجعها وتعدّلها.</span></div><button class="btn" id="startReport">ابدأ التقرير ←</button><span class="count ar" id="startMsg"></span></div>`);
-    $("#startReport").onclick = async () => {
-      try {
-        const r = await api(`/api/draft?id=${d.id}`, {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({answers: d.notes})});
-        for (const [k,v] of Object.entries(r.fields)) if (!(d.notes[k]||"").trim()) d.notes[k] = v;
-        d.notes.drafted = true; saveNotes(d); state.tab = "investigation"; render();
-      } catch(e){ $("#startMsg").textContent = "أجب عن جميع الأسئلة بشكل صحيح أولًا"; }
-    };
+  if ((d.qlist||[]).length){
+    box.insertAdjacentHTML("beforeend", `<div class="card next" dir="auto"><div><b>${tr("doneQ")}</b><br><span class="count">${tr("doneQd")}</span></div><button class="btn" id="goIocs">${tr("nextIocs")}</button></div>`);
+    $("#goIocs").onclick = () => { state.tab = "iocs"; render(); };
   }
   bindQ(box, d);
 }
@@ -787,12 +864,13 @@ function renderIocs(box, d){
         <td class="mono" style="word-break:break-all;white-space:normal;max-width:480px">${esc(i.value)}</td>
         <td>${esc(i.sources.join(", "))}</td><td class="mono">${i.count}</td>
         <td style="white-space:nowrap">${(LOOKUPS[i.type] ? (i.scope==="internal" ? [] : LOOKUPS[i.type](i.value)) : []).map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener" style="color:var(--accent);margin-right:10px">${n}</a>`).join("") || `<span class="count">-</span>`}</td>
-        <td><select class="select" data-k="${esc(k)}" style="padding:4px 8px">${VERDICTS.map(v=>`<option value="${v}" ${iv[k]===v?"selected":""}>${v||"Unreviewed"}</option>`).join("")}</select></td></tr>`; }).join("")}
+        <td><select class="select" data-k="${esc(k)}" style="padding:4px 8px">${VERDICTS.map(v=>`<option value="${v}" ${iv[k]===v?"selected":""}>${v ? optLabel(VERD_AR, v) : (LANG==="ar" ? "غير مراجَع" : "Unreviewed")}</option>`).join("")}</select></td></tr>`; }).join("")}
     </tbody></table></div>` : `<div class="empty"><b>No indicators</b></div>`}`;
   box.querySelectorAll(".chip").forEach(b => b.onclick = () => { state.iocType = b.dataset.type; render(); });
   $("#hideint").onchange = e => { state.hideInternal = e.target.checked; render(); };
   const qi = $("#q"); let t; qi.oninput = () => { clearTimeout(t); t = setTimeout(() => { state.q = qi.value; render(); const n = $("#q"); n.focus(); n.setSelectionRange(n.value.length, n.value.length); }, 150); };
   box.querySelectorAll("select[data-k]").forEach(s => s.onchange = () => { if (s.value) iv[s.dataset.k] = s.value; else delete iv[s.dataset.k]; keepScroll(render); saveNotes(d); });
+  if ((d.qlist||[]).length) { box.insertAdjacentHTML("beforeend", `<div class="card next" dir="auto"><button class="btn" id="goReport">${tr("nextReport")}</button></div>`); $("#goReport").onclick = () => { state.tab = "investigation"; render(); }; }
   $("#copy").onclick = async () => {
     const list = all.filter(i => iv[i.type+"|"+i.value] === "Malicious").map(i => i.value).join("\n");
     try { await navigator.clipboard.writeText(list); $("#saved").textContent = list ? "Copied" : "No malicious indicators yet"; } catch(e){ $("#saved").textContent = "Copy failed"; }
@@ -1049,14 +1127,25 @@ function openNewCase(){
 }
 $("#newCase").onclick = openNewCase;
 $("#learn").onclick = showLearn;
+function applyLang(){
+  document.documentElement.lang = LANG;
+  $("#home").textContent = tr("home"); $("#newCase").textContent = tr("newCase"); $("#learnTxt").textContent = tr("learn");
+  $("#learnTag").textContent = tr("startHere"); $("#stopAll").textContent = tr("stop");
+}
+$("#lang").onclick = () => {
+  LANG = LANG === "ar" ? "en" : "ar"; try { localStorage.setItem("soc-lang", LANG); } catch(e) {}
+  applyLang(); renderCases();
+  if (state.view === "home") showHome(); else if (state.view === "learn") showLearn(); else if (state.data) render();
+};
+applyLang();
 $("#home").onclick = showHome;
 $("#brand").onclick = showHome;
 loadCases();
 
 $("#stopAll").onclick = async () => {
-  if (!confirm("Stop the dashboard and all running analysis?")) return;
+  if (!confirm(tr("stopConfirm"))) return;
   try { await fetch("/api/stop", {method: "POST"}); } catch (e) {}
-  document.body.innerHTML = '<div style="display:flex;height:100vh;align-items:center;justify-content:center;flex-direction:column;gap:8px;font-family:system-ui;color:#c9d1d9;background:#0d1117"><h2>Dashboard stopped</h2><p>To start it again run: <code>bash bin/dashboard</code></p></div>';
+  document.body.innerHTML = `<div style="display:flex;height:100vh;align-items:center;justify-content:center;flex-direction:column;gap:8px;font-family:system-ui;color:#c9d1d9;background:#0d1117"><h2>${tr("stopped")}</h2><p>${tr("stopHow")} <code>bash bin/dashboard</code></p></div>`;
 };
 </script>
 </body>

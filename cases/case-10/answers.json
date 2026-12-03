@@ -1,0 +1,140 @@
+{
+  "1": {
+    "anchor": "header",
+    "q": {
+      "ar": "من المرسل؟ (العنوان)",
+      "en": "Who is the sender? (address)"
+    },
+    "groups": [
+      {
+        "label": "answer",
+        "any": [
+          "hr@contoso.com"
+        ]
+      }
+    ],
+    "hints": [
+      {
+        "ar": "انظر From في تبويب Email.",
+        "en": "Look at From in the Email tab."
+      },
+      {
+        "ar": "نطاق الشركة contoso.com.",
+        "en": "The company domain contoso.com."
+      }
+    ]
+  },
+  "2": {
+    "anchor": "auth",
+    "q": {
+      "ar": "ما نتيجة DMARC؟",
+      "en": "What is the DMARC result?"
+    },
+    "groups": [
+      {
+        "label": "answer",
+        "any": [
+          "pass",
+          "نجح",
+          "ناجح"
+        ]
+      }
+    ],
+    "hints": [
+      {
+        "ar": "قسم Authentication.",
+        "en": "The Authentication section."
+      },
+      {
+        "ar": "أربعة أحرف باللون الأخضر.",
+        "en": "Four letters, in green."
+      }
+    ]
+  },
+  "3": {
+    "anchor": "hops",
+    "q": {
+      "ar": "ما عنوان IP للخادم الأول في المسار؟",
+      "en": "What is the IP of the first server in the path?"
+    },
+    "groups": [
+      {
+        "label": "answer",
+        "any": [
+          "10.10.7.15"
+        ]
+      }
+    ],
+    "hints": [
+      {
+        "ar": "أول صف في Delivery path.",
+        "en": "The first row of Delivery path."
+      },
+      {
+        "ar": "عنوان داخلي من شبكة 10.10.7.",
+        "en": "An internal address from 10.10.7."
+      }
+    ]
+  },
+  "4": {
+    "anchor": "links",
+    "q": {
+      "ar": "ما النطاق الحقيقي للرابط؟",
+      "en": "What is the real domain of the link?"
+    },
+    "groups": [
+      {
+        "label": "answer",
+        "any": [
+          "hr.contoso.com"
+        ]
+      }
+    ],
+    "hints": [
+      {
+        "ar": "جدول Links.",
+        "en": "The Links table."
+      },
+      {
+        "ar": "نطاق فرعي لشركتنا.",
+        "en": "A subdomain of our company."
+      }
+    ]
+  },
+  "5": {
+    "anchor": "body",
+    "q": {
+      "ar": "ما قرارك: True Positive أم False Positive؟",
+      "en": "What is your verdict: True Positive or False Positive?"
+    },
+    "groups": [
+      {
+        "label": "answer",
+        "any": [
+          "false positive",
+          "سليم",
+          "benign",
+          "legit",
+          "safe",
+          "غير ضار",
+          "آمن",
+          "امن"
+        ]
+      }
+    ],
+    "hints": [
+      {
+        "ar": "هل الرسالة تحمل مؤشرات احتيال؟",
+        "en": "Does the message show fraud indicators?"
+      },
+      {
+        "ar": "كل الفحوص سليمة، فالبلاغ إنذار كاذب.",
+        "en": "All checks are clean, so the report is a false alarm."
+      }
+    ]
+  },
+  "_ticket": {
+    "ar": "أبلغ موظف عن إيميل يطلب منه تحديث بيانات التأمين الطبي ويشك أنه تصيد.",
+    "en": "An employee reported an email asking to update medical insurance details and suspects phishing."
+  }
+}

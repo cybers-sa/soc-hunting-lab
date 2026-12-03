@@ -1,0 +1,181 @@
+{
+  "1": {
+    "anchor": "drawer",
+    "q": {
+      "ar": "ما رقم الحدث المسجل؟",
+      "en": "Which Event ID was recorded?"
+    },
+    "groups": [
+      {
+        "label": "answer",
+        "any": [
+          "4662"
+        ]
+      }
+    ],
+    "hints": [
+      {
+        "ar": "ابدأ من Raw Events.",
+        "en": "Start from Raw Events."
+      },
+      {
+        "ar": "حدث وصول لكائن في الدليل (Directory Service).",
+        "en": "An object access event in Directory Service."
+      }
+    ]
+  },
+  "2": {
+    "anchor": "drawer",
+    "q": {
+      "ar": "ما الحساب الذي طلب الوصول؟",
+      "en": "Which account requested access?"
+    },
+    "groups": [
+      {
+        "label": "answer",
+        "any": [
+          "administrator"
+        ]
+      }
+    ],
+    "hints": [
+      {
+        "ar": "حقل SubjectUserName.",
+        "en": "The SubjectUserName field."
+      },
+      {
+        "ar": "اسم الحساب الإداري الافتراضي.",
+        "en": "The default admin account name."
+      }
+    ]
+  },
+  "3": {
+    "anchor": "drawer",
+    "q": {
+      "ar": "ما اسم الجهاز؟",
+      "en": "What is the computer name?"
+    },
+    "groups": [
+      {
+        "label": "answer",
+        "any": [
+          "dc1"
+        ]
+      }
+    ],
+    "hints": [
+      {
+        "ar": "حقل Computer.",
+        "en": "The Computer field."
+      },
+      {
+        "ar": "اسم وحدة التحكم بالدومين.",
+        "en": "The domain controller name."
+      }
+    ]
+  },
+  "4": {
+    "anchor": "drawer",
+    "q": {
+      "ar": "ما اسم هذا الهجوم؟",
+      "en": "What is this attack called?"
+    },
+    "groups": [
+      {
+        "label": "answer",
+        "any": [
+          "dcsync"
+        ]
+      }
+    ],
+    "hints": [
+      {
+        "ar": "الهجوم يحاكي وحدة تحكم ثانية لطلب النسخ.",
+        "en": "The attacker pretends to be another DC to request replication."
+      },
+      {
+        "ar": "DC...",
+        "en": "DC..."
+      }
+    ]
+  },
+  "5": {
+    "anchor": "drawer",
+    "q": {
+      "ar": "ما الأداة المشهورة بتنفيذه؟",
+      "en": "Which well-known tool performs it?"
+    },
+    "groups": [
+      {
+        "label": "answer",
+        "any": [
+          "mimikatz"
+        ]
+      }
+    ],
+    "hints": [
+      {
+        "ar": "أداة شهيرة لسرقة بيانات الاعتماد.",
+        "en": "A famous credential theft tool."
+      },
+      {
+        "ar": "تبدأ بـ Mimi.",
+        "en": "Starts with Mimi."
+      }
+    ]
+  },
+  "6": {
+    "anchor": "drawer",
+    "q": {
+      "ar": "ما الحساب الأخطر المستهدف عادةً بهذا الهجوم؟",
+      "en": "Which is the most dangerous account usually targeted?"
+    },
+    "groups": [
+      {
+        "label": "answer",
+        "any": [
+          "krbtgt"
+        ]
+      }
+    ],
+    "hints": [
+      {
+        "ar": "حساب يوقّع تذاكر Kerberos.",
+        "en": "The account that signs Kerberos tickets."
+      },
+      {
+        "ar": "اسمه يبدأ بـ krb.",
+        "en": "Its name starts with krb."
+      }
+    ]
+  },
+  "7": {
+    "anchor": "drawer",
+    "q": {
+      "ar": "ما رقم تقنية MITRE ATT&CK؟",
+      "en": "Which MITRE ATT&CK technique ID?"
+    },
+    "groups": [
+      {
+        "label": "answer",
+        "any": [
+          "t1003"
+        ]
+      }
+    ],
+    "hints": [
+      {
+        "ar": "OS Credential Dumping: DCSync.",
+        "en": "OS Credential Dumping: DCSync."
+      },
+      {
+        "ar": "T1003.006.",
+        "en": "T1003.006."
+      }
+    ]
+  },
+  "_ticket": {
+    "ar": "سجّلت وحدة التحكم بالدومين طلبات وصول خاصة إلى كائن الدومين صادرة من حساب وليس من وحدة تحكم أخرى.",
+    "en": "The domain controller logged special access requests to the domain object coming from an account, not from another domain controller."
+  }
+}

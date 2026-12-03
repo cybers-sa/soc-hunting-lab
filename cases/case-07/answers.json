@@ -1,0 +1,181 @@
+{
+  "1": {
+    "anchor": "drawer",
+    "q": {
+      "ar": "ما عنوان IP للجهاز المصاب؟",
+      "en": "What is the IP of the infected host?"
+    },
+    "groups": [
+      {
+        "label": "answer",
+        "any": [
+          "192.168.100.121"
+        ]
+      }
+    ],
+    "hints": [
+      {
+        "ar": "تبويب DNS: الجهاز الذي أرسل أغلب الطلبات.",
+        "en": "DNS tab: the host that sent most queries."
+      },
+      {
+        "ar": "العنوان ينتهي بـ .121.",
+        "en": "The address ends in .121."
+      }
+    ]
+  },
+  "2": {
+    "anchor": "drawer",
+    "q": {
+      "ar": "ما خادم DNS الداخلي الذي يستخدمه؟",
+      "en": "Which internal DNS server does it use?"
+    },
+    "groups": [
+      {
+        "label": "answer",
+        "any": [
+          "192.168.100.2"
+        ]
+      }
+    ],
+    "hints": [
+      {
+        "ar": "انظر id.resp_h في الطلبات.",
+        "en": "Look at id.resp_h in the queries."
+      },
+      {
+        "ar": "العنوان ينتهي بـ .2.",
+        "en": "The address ends in .2."
+      }
+    ]
+  },
+  "3": {
+    "anchor": "drawer",
+    "q": {
+      "ar": "ما النطاق المشبوه؟",
+      "en": "What is the suspicious domain?"
+    },
+    "groups": [
+      {
+        "label": "answer",
+        "any": [
+          "ostrykebs.pl"
+        ]
+      }
+    ],
+    "hints": [
+      {
+        "ar": "النطاق الذي تتكرر فيه الطلبات بأسماء فرعية.",
+        "en": "The domain repeated with many subdomains."
+      },
+      {
+        "ar": "نطاق بولندي .pl.",
+        "en": "A .pl domain."
+      }
+    ]
+  },
+  "4": {
+    "anchor": "drawer",
+    "q": {
+      "ar": "ما نوع سجل DNS المستخدم؟",
+      "en": "Which DNS record type was used?"
+    },
+    "groups": [
+      {
+        "label": "answer",
+        "any": [
+          "txt"
+        ]
+      }
+    ],
+    "hints": [
+      {
+        "ar": "انظر عمود qtype_name.",
+        "en": "Look at the qtype_name column."
+      },
+      {
+        "ar": "نوع يحمل نصًا حرًا.",
+        "en": "A type that carries free text."
+      }
+    ]
+  },
+  "5": {
+    "anchor": "drawer",
+    "q": {
+      "ar": "كم طلبًا من هذا النوع أُرسل؟",
+      "en": "How many requests of that type were sent?"
+    },
+    "groups": [
+      {
+        "label": "answer",
+        "any": [
+          "50"
+        ]
+      }
+    ],
+    "hints": [
+      {
+        "ar": "اعدّ الطلبات بنوع qtype_name = TXT.",
+        "en": "Count the queries where qtype_name = TXT."
+      },
+      {
+        "ar": "العدد أقل من 100.",
+        "en": "The count is below 100."
+      }
+    ]
+  },
+  "6": {
+    "anchor": "drawer",
+    "q": {
+      "ar": "لأي خادم DNS أُرسل أول طلب من هذا النوع؟",
+      "en": "Which DNS server received the first request of that type?"
+    },
+    "groups": [
+      {
+        "label": "answer",
+        "any": [
+          "8.8.8.8"
+        ]
+      }
+    ],
+    "hints": [
+      {
+        "ar": "رتب الطلبات بالوقت وانظر الأول.",
+        "en": "Sort by time and look at the first."
+      },
+      {
+        "ar": "خادم عام معروف.",
+        "en": "A well-known public server."
+      }
+    ]
+  },
+  "7": {
+    "anchor": "drawer",
+    "q": {
+      "ar": "ما رقم تقنية MITRE ATT&CK للتواصل عبر DNS؟",
+      "en": "Which MITRE ATT&CK technique ID covers DNS command and control?"
+    },
+    "groups": [
+      {
+        "label": "answer",
+        "any": [
+          "t1071"
+        ]
+      }
+    ],
+    "hints": [
+      {
+        "ar": "Application Layer Protocol: DNS.",
+        "en": "Application Layer Protocol: DNS."
+      },
+      {
+        "ar": "T1071.004.",
+        "en": "T1071.004."
+      }
+    ]
+  },
+  "_ticket": {
+    "ar": "جهاز داخلي يرسل عددًا كبيرًا من طلبات DNS لنطاق واحد خلال دقيقة ولا توجد حركة ويب ظاهرة.",
+    "en": "An internal host sends many DNS requests to a single domain within a minute, with no visible web traffic."
+  }
+}

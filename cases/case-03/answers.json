@@ -1,0 +1,182 @@
+{
+  "1": {
+    "anchor": "drawer",
+    "q": {
+      "ar": "ما اسم الجهاز؟",
+      "en": "What is the computer name?"
+    },
+    "groups": [
+      {
+        "label": "answer",
+        "any": [
+          "iewin7"
+        ]
+      }
+    ],
+    "hints": [
+      {
+        "ar": "انظر حقل Computer في Raw Events.",
+        "en": "Look at the Computer field in Raw Events."
+      },
+      {
+        "ar": "يبدأ الاسم بـ IE.",
+        "en": "The name starts with IE."
+      }
+    ]
+  },
+  "2": {
+    "anchor": "drawer",
+    "q": {
+      "ar": "ما الحساب المستخدم؟",
+      "en": "Which user account was used?"
+    },
+    "groups": [
+      {
+        "label": "answer",
+        "any": [
+          "ieuser"
+        ]
+      }
+    ],
+    "hints": [
+      {
+        "ar": "انظر حقل User في حدث إنشاء العملية (EID 1).",
+        "en": "Look at the User field in the process creation event (EID 1)."
+      },
+      {
+        "ar": "الحساب بعد الشرطة المائلة.",
+        "en": "The account is after the backslash."
+      }
+    ]
+  },
+  "3": {
+    "anchor": "drawer",
+    "q": {
+      "ar": "ما العملية الأب (Parent Process) التي شغّلت cmd.exe؟",
+      "en": "Which parent process launched cmd.exe?"
+    },
+    "groups": [
+      {
+        "label": "answer",
+        "any": [
+          "wmiprvse"
+        ]
+      }
+    ],
+    "hints": [
+      {
+        "ar": "انظر حقل ParentImage.",
+        "en": "Look at the ParentImage field."
+      },
+      {
+        "ar": "العملية من مجلد wbem.",
+        "en": "The process lives in the wbem folder."
+      }
+    ]
+  },
+  "4": {
+    "anchor": "drawer",
+    "q": {
+      "ar": "ما الأمر الاستطلاعي الذي نُفّذ؟",
+      "en": "Which reconnaissance command was run?"
+    },
+    "groups": [
+      {
+        "label": "answer",
+        "any": [
+          "whoami"
+        ]
+      }
+    ],
+    "hints": [
+      {
+        "ar": "انظر CommandLine للعملية الابن.",
+        "en": "Look at the CommandLine of the child process."
+      },
+      {
+        "ar": "يعرض المستخدم الحالي وصلاحياته.",
+        "en": "It shows the current user and privileges."
+      }
+    ]
+  },
+  "5": {
+    "anchor": "drawer",
+    "q": {
+      "ar": "إلى أين تُكتب مخرجات الأوامر؟ (اسم المشاركة)",
+      "en": "Where is the command output written? (share name)"
+    },
+    "groups": [
+      {
+        "label": "answer",
+        "any": [
+          "admin$"
+        ]
+      }
+    ],
+    "hints": [
+      {
+        "ar": "ابحث عن علامة > أو 1> في الأمر.",
+        "en": "Look for > or 1> in the command."
+      },
+      {
+        "ar": "المشاركة الإدارية على 127.0.0.1.",
+        "en": "The administrative share on 127.0.0.1."
+      }
+    ]
+  },
+  "6": {
+    "anchor": "drawer",
+    "q": {
+      "ar": "ما الأداة المستخدمة؟",
+      "en": "Which tool was used?"
+    },
+    "groups": [
+      {
+        "label": "answer",
+        "any": [
+          "wmiexec",
+          "impacket"
+        ]
+      }
+    ],
+    "hints": [
+      {
+        "ar": "شكل الأوامر مميز لأداة من مكتبة Python.",
+        "en": "The command pattern is typical of a Python library tool."
+      },
+      {
+        "ar": "اسمها يبدأ بـ wmi.",
+        "en": "Its name starts with wmi."
+      }
+    ]
+  },
+  "7": {
+    "anchor": "drawer",
+    "q": {
+      "ar": "ما رقم تقنية MITRE ATT&CK؟",
+      "en": "Which MITRE ATT&CK technique ID?"
+    },
+    "groups": [
+      {
+        "label": "answer",
+        "any": [
+          "t1047"
+        ]
+      }
+    ],
+    "hints": [
+      {
+        "ar": "التقنية: Windows Management Instrumentation.",
+        "en": "Technique: Windows Management Instrumentation."
+      },
+      {
+        "ar": "T1047.",
+        "en": "T1047."
+      }
+    ]
+  },
+  "_ticket": {
+    "ar": "ظهرت على جهاز موظف أوامر استطلاع لم يكتبها، وأداة EDR تشير إلى سلسلة عمليات غير معتادة.",
+    "en": "Reconnaissance commands the employee never typed appeared on their machine, and the EDR flags an unusual process chain."
+  }
+}

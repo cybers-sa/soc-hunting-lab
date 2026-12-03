@@ -1,0 +1,228 @@
+{
+  "1": {
+    "anchor": "header",
+    "q": {
+      "ar": "ما عنوان المرسل الحقيقي (From)؟",
+      "en": "What is the real sender address (From)?"
+    },
+    "groups": [
+      {
+        "label": "answer",
+        "any": [
+          "it-support@contoso-helpdesk.com"
+        ]
+      }
+    ],
+    "hints": [
+      {
+        "ar": "انظر حقل From في تبويب Email.",
+        "en": "Look at the From field in the Email tab."
+      },
+      {
+        "ar": "النطاق يشبه contoso.com لكنه مختلف.",
+        "en": "The domain looks like contoso.com but is different."
+      }
+    ]
+  },
+  "2": {
+    "anchor": "hops",
+    "q": {
+      "ar": "ما عنوان IP للخادم الذي أرسل الإيميل؟",
+      "en": "What is the IP of the server that sent the email?"
+    },
+    "groups": [
+      {
+        "label": "answer",
+        "any": [
+          "203.0.113.45"
+        ]
+      }
+    ],
+    "hints": [
+      {
+        "ar": "انظر جدول Delivery path.",
+        "en": "Look at the Delivery path table."
+      },
+      {
+        "ar": "العنوان يبدأ بـ 203.",
+        "en": "The address starts with 203."
+      }
+    ]
+  },
+  "3": {
+    "anchor": "auth",
+    "q": {
+      "ar": "ما نتيجة DKIM؟",
+      "en": "What is the DKIM result?"
+    },
+    "groups": [
+      {
+        "label": "answer",
+        "any": [
+          "none",
+          "لا يوجد",
+          "غير موقع",
+          "not signed"
+        ]
+      }
+    ],
+    "hints": [
+      {
+        "ar": "انظر قسم Authentication.",
+        "en": "Look at the Authentication section."
+      },
+      {
+        "ar": "الرسالة بدون توقيع.",
+        "en": "The message is not signed."
+      }
+    ]
+  },
+  "4": {
+    "anchor": "links",
+    "q": {
+      "ar": "ما النطاق الحقيقي الذي يذهب إليه الرابط؟",
+      "en": "What is the real domain the link goes to?"
+    },
+    "groups": [
+      {
+        "label": "answer",
+        "any": [
+          "account-verify.co"
+        ]
+      }
+    ],
+    "hints": [
+      {
+        "ar": "قارن النص الظاهر بالعنوان في جدول Links.",
+        "en": "Compare the displayed text with the URL in the Links table."
+      },
+      {
+        "ar": "اقرأ النطاق من اليمين: آخر جزأين.",
+        "en": "Read the domain from the right: the last two parts."
+      }
+    ]
+  },
+  "5": {
+    "anchor": "links",
+    "q": {
+      "ar": "ما أبعاد الصورة المخفية (تتبّع فتح الرسالة)؟",
+      "en": "What are the dimensions of the hidden tracking image?"
+    },
+    "groups": [
+      {
+        "label": "answer",
+        "any": [
+          "1x1",
+          "1×1",
+          "1*1",
+          "1 x 1"
+        ]
+      }
+    ],
+    "hints": [
+      {
+        "ar": "انظر قسم Remote images.",
+        "en": "Look at the Remote images section."
+      },
+      {
+        "ar": "بكسل واحد في بكسل واحد.",
+        "en": "One pixel by one pixel."
+      }
+    ]
+  },
+  "6": {
+    "anchor": "body",
+    "q": {
+      "ar": "اذكر أسلوب هندسة اجتماعية واحدًا مستخدمًا.",
+      "en": "Name one social-engineering technique used."
+    },
+    "groups": [
+      {
+        "label": "answer",
+        "any": [
+          "استعجال",
+          "عاجل",
+          "urgen",
+          "تهديد",
+          "threat",
+          "ساعتين",
+          "2 hours",
+          "انتحال",
+          "impersonat",
+          "authority",
+          "سلطه"
+        ]
+      }
+    ],
+    "hints": [
+      {
+        "ar": "اقرأ نص الرسالة: ما الذي يضغط على الموظفة؟",
+        "en": "Read the body: what pressures the employee?"
+      },
+      {
+        "ar": "الوقت، التهديد، وانتحال جهة موثوقة.",
+        "en": "Time pressure, threat, impersonating a trusted party."
+      }
+    ]
+  },
+  "7": {
+    "anchor": "body",
+    "q": {
+      "ar": "ما رقم تقنية MITRE ATT&CK؟",
+      "en": "Which MITRE ATT&CK technique ID?"
+    },
+    "groups": [
+      {
+        "label": "answer",
+        "any": [
+          "t1566"
+        ]
+      }
+    ],
+    "hints": [
+      {
+        "ar": "الفئة Initial Access: Phishing.",
+        "en": "Category: Initial Access, Phishing."
+      },
+      {
+        "ar": "T1566.002 (رابط).",
+        "en": "T1566.002 (link)."
+      }
+    ]
+  },
+  "8": {
+    "anchor": "body",
+    "q": {
+      "ar": "ما قرارك: True Positive أم False Positive؟",
+      "en": "What is your verdict: True Positive or False Positive?"
+    },
+    "groups": [
+      {
+        "label": "answer",
+        "any": [
+          "true positive",
+          "حقيقي",
+          "احتيال",
+          "انتحال",
+          "phishing",
+          "bec",
+          "تصيد"
+        ]
+      }
+    ],
+    "hints": [
+      {
+        "ar": "هل الرسالة مزيّفة أم سليمة؟",
+        "en": "Is the message fake or legitimate?"
+      },
+      {
+        "ar": "الرسالة مزيّفة.",
+        "en": "The message is fake."
+      }
+    ]
+  },
+  "_ticket": {
+    "ar": "موظفة أبلغت عن إيميل يطلب منها تأكيد كلمة مرور بريدها خلال ساعتين وإلا تفقد الوصول.",
+    "en": "An employee reported an email asking her to confirm her mailbox password within two hours or lose access."
+  }
+}

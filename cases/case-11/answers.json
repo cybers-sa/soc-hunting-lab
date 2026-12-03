@@ -1,39 +1,63 @@
 {
   "1": {
     "anchor": "header",
+    "q": {
+      "ar": "ما عنوان المرسل الظاهر في حقل From؟",
+      "en": "What is the sender address shown in the From field?"
+    },
     "groups": [
       {
-        "label": "From",
+        "label": "answer",
         "any": [
           "khalid.alharbi@contoso.com"
         ]
       }
     ],
     "hints": [
-      "انظر حقل From في الأعلى.",
-      "العنوان يبدأ باسم خالد وينتهي بنطاق الشركة."
+      {
+        "ar": "انظر حقل From في الأعلى.",
+        "en": "Look at the From field at the top."
+      },
+      {
+        "ar": "العنوان يبدأ باسم خالد وينتهي بنطاق الشركة.",
+        "en": "The address starts with Khalid and ends with the company domain."
+      }
     ]
   },
   "2": {
     "anchor": "header",
+    "q": {
+      "ar": "ما عنوان Reply-To؟",
+      "en": "What is the Reply-To address?"
+    },
     "groups": [
       {
-        "label": "Reply-To",
+        "label": "answer",
         "any": [
           "khalid.ceo.contoso@gmail.com"
         ]
       }
     ],
     "hints": [
-      "انظر حقل Reply-To في الأعلى.",
-      "العنوان مختلف عن From وينتهي بـ gmail.com."
+      {
+        "ar": "انظر حقل Reply-To في الأعلى.",
+        "en": "Look at the Reply-To field at the top."
+      },
+      {
+        "ar": "العنوان مختلف عن From وينتهي بـ gmail.com.",
+        "en": "It differs from From and ends with gmail.com."
+      }
     ]
   },
   "3": {
     "anchor": "auth",
+    "q": {
+      "ar": "ما نتيجة DMARC؟",
+      "en": "What is the DMARC result?"
+    },
     "groups": [
       {
-        "label": "DMARC",
+        "label": "answer",
         "any": [
           "fail",
           "فشل"
@@ -41,30 +65,50 @@
       }
     ],
     "hints": [
-      "انظر مربع DMARC في قسم Authentication.",
-      "النتيجة كلمة من أربعة أحرف باللون الأحمر."
+      {
+        "ar": "انظر مربع DMARC في قسم Authentication.",
+        "en": "Look at the DMARC box in Authentication."
+      },
+      {
+        "ar": "أربعة أحرف باللون الأحمر.",
+        "en": "Four letters, in red."
+      }
     ]
   },
   "4": {
     "anchor": "hops",
+    "q": {
+      "ar": "ما عنوان IP الخارجي للخادم الذي أرسل الإيميل؟",
+      "en": "What is the external IP of the server that sent the email?"
+    },
     "groups": [
       {
-        "label": "IP",
+        "label": "answer",
         "any": [
           "198.51.100.77"
         ]
       }
     ],
     "hints": [
-      "انظر أول صف في جدول Delivery path.",
-      "العنوان الذي لا يبدأ بـ 10.10 هو الخارجي."
+      {
+        "ar": "انظر أول صف في Delivery path.",
+        "en": "Look at the first row of Delivery path."
+      },
+      {
+        "ar": "العنوان الذي لا يبدأ بـ 10.10 هو الخارجي.",
+        "en": "The address not starting with 10.10 is the external one."
+      }
     ]
   },
   "5": {
     "anchor": "body",
+    "q": {
+      "ar": "اذكر أسلوب هندسة اجتماعية واحدًا مستخدمًا في النص.",
+      "en": "Name one social-engineering technique used in the text."
+    },
     "groups": [
       {
-        "label": "أسلوب",
+        "label": "answer",
         "any": [
           "استعجال",
           "عاجل",
@@ -78,94 +122,54 @@
           "بطاق",
           "gift",
           "هدايا",
-          "هديه",
-          "سريه"
+          "هديه"
         ]
       }
     ],
     "hints": [
-      "اقرأ نص الرسالة: ما الذي يضغط على الموظفة؟",
-      "مثال: الوقت، السرية، من يطلب، أو ماذا يطلب."
+      {
+        "ar": "اقرأ نص الرسالة: ما الذي يضغط على الموظفة؟",
+        "en": "Read the body: what pressures the employee?"
+      },
+      {
+        "ar": "مثال: الوقت، السرية، من يطلب، أو ماذا يطلب.",
+        "en": "e.g. time, secrecy, who asks, or what is asked."
+      }
     ]
   },
   "6": {
     "anchor": "body",
+    "q": {
+      "ar": "ما قرارك: True Positive أم False Positive؟",
+      "en": "What is your verdict: True Positive or False Positive?"
+    },
     "groups": [
       {
-        "label": "القرار",
+        "label": "answer",
         "any": [
           "true positive",
           "حقيقي",
           "احتيال",
           "انتحال",
           "phishing",
-          "bec"
+          "bec",
+          "تصيد"
         ]
       }
     ],
     "hints": [
-      "هل الإيميل مزيّف أم سليم؟",
-      "الإيميل مزيّف، فهو إنذار حقيقي."
+      {
+        "ar": "هل الإيميل مزيّف أم سليم؟",
+        "en": "Is the email fake or legitimate?"
+      },
+      {
+        "ar": "الإيميل مزيّف، فهو إنذار حقيقي.",
+        "en": "The email is fake, so it is a real alert."
+      }
     ]
   },
-  "_steps": [
-    {
-      "label": "1 · الأسئلة",
-      "tab": "email",
-      "done": "questions"
-    },
-    {
-      "label": "2 · المؤشرات IOCs",
-      "tab": "iocs",
-      "done": "iocs"
-    },
-    {
-      "label": "3 · التقرير",
-      "tab": "investigation",
-      "done": "report"
-    }
-  ],
-  "_guide": [
-    {
-      "field": "Executive summary",
-      "tip": "ثلاث جمل: ماذا حدث، من المتأثر، وما القرار."
-    },
-    {
-      "field": "Affected hosts and accounts",
-      "tip": "من استلم الرسالة وأي حساب أو جهاز تأثر."
-    },
-    {
-      "field": "Timeline (UTC)",
-      "tip": "أحداث مرتبة بالوقت: الاستلام ثم الإبلاغ ثم الإجراء."
-    },
-    {
-      "field": "MITRE ATT&CK techniques",
-      "tip": "رقم التقنية واسمها، مثل T1566 Phishing."
-    },
-    {
-      "field": "Indicators of compromise (IOCs)",
-      "tip": "العناوين والنطاقات والـIP التي وجدتها، كل مؤشر في سطر."
-    },
-    {
-      "field": "Recommendations",
-      "tip": "ما يجب فعله فورًا، ثم ما يمنع تكراره."
-    }
-  ],
-  "_values": {
-    "q1": "khalid.alharbi@contoso.com",
-    "q2": "khalid.ceo.contoso@gmail.com",
-    "q3": "FAIL",
-    "q4": "198.51.100.77",
-    "q6": "True Positive"
-  },
-  "_report": {
-    "summary": "تلقت موظفة في قسم المالية بريدًا ينتحل شخصية المدير التنفيذي من العنوان {q1}، يطلب شراء بطاقات هدايا بشكل عاجل وإرسال أكوادها. عنوان الرد {q2} خارجي ونتيجة DMARC هي {q3}. القرار: {q6}.",
-    "assets": "maha.alqahtani@contoso.com (قسم المالية)",
-    "timeline": "2026-12-03: استلام البريد من الخادم {q4}\n2026-12-03: إبلاغ الموظفة فريق الأمن قبل تنفيذ الطلب",
-    "mitre": "T1566 Phishing\nT1656 Impersonation",
-    "iocs": "{q1}\n{q2}\n{q4}",
-    "recommendations": "حظر العنوانين {q1} و{q2}\nحذف الرسالة من صناديق البريد\nتنبيه قسم المالية\nالتحقق من المدير عبر قناة أخرى قبل أي طلب مالي",
-    "decision": "True Positive",
-    "severity": "High"
+  "_ticket": {
+    "ar": "استلمت موظفة في المالية إيميلًا من المدير التنفيذي يطلب بطاقات هدايا بشكل عاجل. أبلغت الأمن قبل التنفيذ.",
+    "en": "A finance employee received an email from the CEO urgently asking for gift cards. She reported it before acting."
   }
 }
