@@ -545,8 +545,6 @@ function renderInvestigation(c, d){
   const ssec = secs.find(s => s.title.includes("ابدأ من هنا"));
   const hsec = secs.find(s => s.title.includes("تلميحات"));
   const hints = hsec ? parseQuestions(hsec.lines) : [];
-  const asec = secs.find(s => s.title.includes("الإجابات"));
-  const answers = asec ? parseQuestions(asec.lines) : [];
   d.notes = d.notes || {};
   const notes = d.notes;
   const scenarioText = scenario ? scenario.lines.join(" ").trim() : d.description;
@@ -560,7 +558,7 @@ function renderInvestigation(c, d){
       <textarea data-k="q${i+1}" placeholder="Your answer..." dir="auto">${esc(notes["q"+(i+1)]||"")}</textarea>
       ${chk ? `<div class="toolbar"><button class="btn ghost" data-c="${i}">Check answer</button></div>` : ""}
       <div class="res ar" id="res${i}" hidden></div>
-      ${answers[i] ? `<div class="hint ar" id="sa${i}" ${chk?"hidden":""}><button data-a="${i}">Show answer</button><div class="ans" hidden>${mdInline(answers[i])}</div></div>` : ""}</div>`;}).join("")}` : ""}
+</div>`;}).join("")}` : ""}
     ${hints.length ? `<div class="section-title">Hints</div><div class="card">${hints.map((h,i)=>`<div class="hint ar"><button data-h="${i}">Show hint ${i+1}</button><div hidden>${mdInline(h)}</div></div>`).join("")}</div>` : ""}
     <div class="section-title">Triage decision</div>
     <div class="grid two">
@@ -575,14 +573,15 @@ function renderInvestigation(c, d){
   const showRes = (i, r) => {
     const el = $("#res"+i); el.hidden = false;
     el.className = "res ar " + (r.correct ? "good" : "bad");
-    el.innerHTML = r.correct ? "✅ إجابة صحيحة" : "❌ إجابة غير مكتملة. راجع: " + r.missing.map(esc).join("، ");
-    if (!r.correct && $("#sa"+i)) $("#sa"+i).hidden = false;
+    el.innerHTML = r.correct ? "✅ إجابة صحيحة" : "❌ إجابة غير مكتملة" + (r.hint ? `<br>💡 ${esc(r.hint)}` : "");
   };
   c.querySelectorAll("button[data-c]").forEach(b => b.onclick = async () => {
     const i = +b.dataset.c, a = notes["q"+(i+1)] || "";
-    if (!a.trim()){ showRes(i, {correct:false, missing:["اكتب إجابتك أولًا"]}); return; }
-    const r = await (await fetch(`/api/check?id=${d.id}`, {method:"POST", body: JSON.stringify({q:i+1, answer:a})})).json();
+    if (!a.trim()){ const e = $("#res"+i); e.hidden = false; e.className = "res ar"; e.textContent = "اكتب إجابتك أولًا"; return; }
+    const n = (notes["try"+(i+1)] || 0) + 1;
+    const r = await (await fetch(`/api/check?id=${d.id}`, {method:"POST", body: JSON.stringify({q:i+1, answer:a, attempt:n})})).json();
     if (r.error) return;
+    notes["try"+(i+1)] = n;
     notes["ok"+(i+1)] = r.correct; saveNotes(d); showRes(i, r); upScore();
   });
   upScore();

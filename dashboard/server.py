@@ -215,7 +215,7 @@ def load_key(name):
         return {}
 
 
-def check_answer(name, q, answer):
+def check_answer(name, q, answer, attempt=1):
     spec = load_key(name).get(str(q))
     if not spec:
         return {"error": "no key"}
@@ -223,7 +223,9 @@ def check_answer(name, q, answer):
     missing = [g["label"] for g in spec["groups"] if not any(norm_text(a).strip() in text for a in g["any"])]
     need = spec.get("min", len(spec["groups"]))
     done = len(spec["groups"]) - len(missing)
-    return {"correct": done >= need, "missing": [] if done >= need else missing}
+    hints = spec.get("hints") or []
+    hint = hints[min(max(attempt, 1), len(hints)) - 1] if hints and done < need else ""
+    return {"correct": done >= need, "hint": hint}
 
 
 class LinkParser(html.parser.HTMLParser):
@@ -551,7 +553,7 @@ class Handler(SimpleHTTPRequestHandler):
         if url.path == "/api/check":
             try:
                 body = json.loads(self.read_body(64 * 1024) or b"{}")
-                return self.send_json(check_answer(name, int(body.get("q")), body.get("answer", "")))
+                return self.send_json(check_answer(name, int(body.get("q")), body.get("answer", ""), int(body.get("attempt", 1))))
             except (ValueError, TypeError):
                 return self.send_json({"error": "bad request"}, 400)
         if url.path == "/api/run":
