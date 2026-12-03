@@ -182,11 +182,18 @@ def load_zeek(folder):
     return logs
 
 
+DRAFT_FIELDS = ("summary", "assets", "timeline", "mitre", "iocs", "recommendations", "decision", "severity")
+
+
 def load_notes(name):
     try:
-        return json.load(open(os.path.join(CASES, name, "notes.json"), encoding="utf-8"))
+        notes = json.load(open(os.path.join(CASES, name, "notes.json"), encoding="utf-8"))
     except (OSError, ValueError):
         return {}
+    if notes.pop("drafted", None):
+        for k in DRAFT_FIELDS:
+            notes.pop(k, None)
+    return notes
 
 
 def case_data(name):
