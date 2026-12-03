@@ -166,7 +166,7 @@ textarea:focus,input:focus,select:focus{outline:1px solid var(--accent);border-c
 <script>
 const LEVELS = ["critical","high","medium","low","informational"];
 const LEVEL_NAME = {critical:"Critical",high:"High",medium:"Medium",low:"Low",informational:"Info"};
-const CASE_EN = {"case-08":"Password Phishing","case-09":"Overdue Invoice","case-10":"Employee Report","case-01":"Log Clearing","case-02":"Password Spraying","case-03":"Remote Execution","case-04":"Logon Screen Backdoor","case-05":"Process Memory Dump","case-06":"Domain Credential Theft","case-07":"Covert C2 Channel"};
+const CASE_EN = {"case-08":"Password Phishing","case-09":"Overdue Invoice","case-10":"Employee Report","case-11":"Message from the CEO","case-01":"Log Clearing","case-02":"Password Spraying","case-03":"Remote Execution","case-04":"Logon Screen Backdoor","case-05":"Process Memory Dump","case-06":"Domain Credential Theft","case-07":"Covert C2 Channel"};
 const LEVEL_EN = {"مبتدئ":"Beginner","متوسط":"Intermediate","متقدم":"Advanced"};
 const REPORT = [
   ["summary","Executive summary","What happened, in a few lines"],
@@ -214,7 +214,7 @@ async function loadCases(select){
 function renderCases(){
   const item = c => `<button class="case-btn ${state.current===c.id?"active":""}" data-id="${c.id}">
       <span class="num">${esc(c.id.toUpperCase())}</span>
-      <span class="t">${esc(caseTitle(c))}</span>
+      <span class="t">${esc(caseTitle(c))}${c.id==="case-11"?` <span class="new-tag">NEW</span>`:""}</span>
       <span class="meta"><span class="dot ${c.analyzed?"on":""}"></span>${c.analyzed?"Analyzed":"Not analyzed"} · ${esc(caseLevel(c))}</span>
     </button>`;
   const lab = state.cases.filter(c=>!c.custom), mine = state.cases.filter(c=>c.custom);

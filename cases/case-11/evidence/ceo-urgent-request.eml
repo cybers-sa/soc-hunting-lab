@@ -1,0 +1,33 @@
+Received: from EX01.contoso.com (10.10.5.20) by EX02.contoso.com (10.10.5.21)
+ with Microsoft SMTP Server id 15.2.1544.4; Thu, 3 Dec 2026 07:41:15 +0000
+Received: from mail-out.fastmail-relay.net (mail-out.fastmail-relay.net
+ [198.51.100.77]) by mx1.contoso.com (Postfix) with ESMTPS id 8B1D3C0021 for
+ <maha.alqahtani@contoso.com>; Thu, 3 Dec 2026 07:41:12 +0000
+Authentication-Results: mx1.contoso.com; spf=fail (domain of
+ khalid.alharbi@contoso.com does not designate 198.51.100.77 as permitted
+ sender) smtp.mailfrom=contoso.com; dkim=none (message not signed);
+ dmarc=fail action=none header.from=contoso.com
+Return-Path: <khalid.alharbi@contoso.com>
+From: Khalid Al-Harbi (CEO) <khalid.alharbi@contoso.com>
+Reply-To: Khalid Al-Harbi <khalid.ceo.contoso@gmail.com>
+To: Maha Al-Qahtani <maha.alqahtani@contoso.com>
+Subject: Urgent and confidential
+Date: Thu, 3 Dec 2026 10:41:05 +0300
+Message-ID: <20261203074105.5512@mail-out.fastmail-relay.net>
+X-Mailer: iPhone Mail (21A329)
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Maha,
+
+I am in a meeting with a client and cannot take calls. I need you to handle something urgent and keep it between us for now.
+
+Please buy 5 Apple gift cards of SAR 1,000 each from the nearest store and send me the codes by reply within the hour. I will approve the expense report later today.
+
+Do not mention this to anyone until I confirm.
+
+Khalid Al-Harbi
+Chief Executive Officer
+
+Sent from my iPhone

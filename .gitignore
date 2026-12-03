@@ -2,7 +2,7 @@ tools/
 data/
 cases/*
 !cases/case-0[1-9]/
-!cases/case-10/
+!cases/case-1[01]/
 cases/case-0[1-7]/evidence/
 cases/*/results/
 cases/*/notes.json
