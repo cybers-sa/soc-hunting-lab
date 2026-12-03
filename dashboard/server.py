@@ -198,7 +198,9 @@ def case_data(name):
     meta["emails"] = [parse_email(os.path.join(CASES, name, "evidence", f))
                       for f in meta["evidence"] if f.lower().endswith(EMAIL_EXT)]
     meta["notes"] = load_notes(name)
-    meta["checkable"] = [int(k) for k in load_key(name) if k.isdigit()]
+    key = load_key(name)
+    meta["checkable"] = [int(k) for k in key if k.isdigit()]
+    meta["anchors"] = {k: v["anchor"] for k, v in key.items() if v.get("anchor")}
     meta["iocs"] = extract_iocs(meta)
     return meta
 
