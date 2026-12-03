@@ -75,6 +75,13 @@ main{overflow:auto;min-width:0}
 .res.good{border-color:#1f4d3a;background:#0f2019}
 .res.bad{border-color:#4a2326;background:#2a1214}
 .score{margin-left:10px;color:var(--accent);text-transform:none;letter-spacing:0}
+.stepbar{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;align-items:center}
+.stepbar .chip{cursor:pointer;color:var(--text)}
+.stepbar .chip.done{border-color:#1f4d3a;background:#0f2019}
+.stepbar .chip.cur{border-color:var(--accent)}
+.next{margin-top:18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.guide summary{cursor:pointer;font-weight:600}
+.guide li{margin:6px 0}
 .btn.danger{background:none;color:var(--critical);border:1px solid #4a2326}
 .btn:disabled{opacity:.6;cursor:wait}
 .tabs{display:flex;gap:4px;margin-top:14px;overflow-x:auto}
@@ -279,6 +286,12 @@ function render(){
       </div>
     </div>
     <div class="tabs">${tabsFor(d).map(([k,v])=>`<button class="tab ${state.tab===k?"active":""}" data-t="${k}">${v}</button>`).join("")}</div>`;
+  if ((d.steps||[]).length){
+    const n = d.notes || {}, tot = (d.checkable||[]).length;
+    const done = {questions: tot && d.checkable.every(k => n["ok"+k]), iocs: Object.values(n.ioc_verdicts||{}).some(Boolean), report: !!(n.summary||"").trim()};
+    $("#head").insertAdjacentHTML("beforeend", `<div class="stepbar">${d.steps.map(s => `<button class="chip ${done[s.done]?"done":""} ${state.tab===s.tab?"cur":""}" data-go="${s.tab}">${done[s.done]?"✅ ":""}${esc(s.label)}</button>`).join("")}</div>`);
+    document.querySelectorAll(".stepbar .chip").forEach(b => b.onclick = () => { state.tab = b.dataset.go; state.open = null; state.q = ""; render(); });
+  }
   document.querySelectorAll(".tab").forEach(b => b.onclick = () => { state.tab = b.dataset.t; state.open = null; state.q = ""; state.limit = 300; render(); });
   if ($("#run")) $("#run").onclick = runAnalysis;
   if ($("#del")) $("#del").onclick = deleteCase;
@@ -580,7 +593,11 @@ function renderInvestigation(c, d){
   const notes = d.notes;
   const scenarioText = scenario ? scenario.lines.join(" ").trim() : d.description;
   const opt = (list, v) => list.map(x => `<option value="${esc(x)}" ${x===v?"selected":""}>${x || "Select..."}</option>`).join("");
+  const guide = (d.guide||[]).length ? `<div class="card guide ar"><details ${notes.summary ? "" : "open"}><summary>كيف تكتب تقريرك؟</summary>
+      ${notes.drafted ? `<p>✅ جهزنا مسودة من إجاباتك. راجع كل خانة وعدّلها بكلماتك.</p>` : ""}
+      <ul>${d.guide.map(g => `<li><b>${esc(g.field)}:</b> ${esc(g.tip)}</li>`).join("")}</ul></details></div>` : "";
   c.innerHTML = `
+    ${guide}
     ${scenarioText ? `<div class="card"><h3>Scenario</h3><div class="${scenario?"ar":""}" dir="auto">${mdInline(scenarioText)}</div></div>` : ""}
     ${ssec ? `<div class="card mt"><h3>Start here</h3><div class="ar">${mdBlock(ssec.lines)}</div></div>` : ""}
     ${qs.some((q,i)=>!(d.anchors||{})[i+1]) ? `<div class="section-title">Questions <span class="score" id="score"></span></div>${qs.map((q,i)=>(d.anchors||{})[i+1] ? "" : qWidget(d,i,q)).join("")}` : ""}
@@ -659,6 +676,16 @@ function renderEmail(box, d){
     <details class="mt"><summary class="count" style="cursor:pointer">All headers (${m.headers.length})</summary>
       <div class="card mt">${kvBlock(m.headers)}</div></details>`;
   }).join(`<hr style="border:0;border-top:1px solid var(--line);margin:28px 0">`);
+  if ((d.steps||[]).length){
+    box.insertAdjacentHTML("beforeend", `<div class="card next"><div class="ar"><b>خلصت الأسئلة؟</b><br><span class="count">سنجهز لك مسودة التقرير من إجاباتك، وتراجعها وتعدّلها.</span></div><button class="btn" id="startReport">ابدأ التقرير ←</button><span class="count ar" id="startMsg"></span></div>`);
+    $("#startReport").onclick = async () => {
+      try {
+        const r = await api(`/api/draft?id=${d.id}`, {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({answers: d.notes})});
+        for (const [k,v] of Object.entries(r.fields)) if (!(d.notes[k]||"").trim()) d.notes[k] = v;
+        d.notes.drafted = true; saveNotes(d); state.tab = "investigation"; render();
+      } catch(e){ $("#startMsg").textContent = "أجب عن جميع الأسئلة بشكل صحيح أولًا"; }
+    };
+  }
   bindQ(box, d);
 }
 
