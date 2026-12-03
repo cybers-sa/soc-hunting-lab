@@ -70,6 +70,7 @@ main{overflow:auto;min-width:0}
 .btn.ghost{background:var(--panel);color:var(--text);border:1px solid var(--line)}
 .stop-btn{margin:0 0 10px;background:none;color:var(--critical);border:1px solid #4a2326;border-radius:8px;padding:8px 12px;font-weight:600;width:100%}
 .stop-btn:hover{background:#2a1214}
+.ans{margin-top:8px;padding:10px 12px;border:1px solid #1f4d3a;background:#0f2019;border-radius:8px}
 .btn.danger{background:none;color:var(--critical);border:1px solid #4a2326}
 .btn:disabled{opacity:.6;cursor:wait}
 .tabs{display:flex;gap:4px;margin-top:14px;overflow-x:auto}
@@ -540,6 +541,8 @@ function renderInvestigation(c, d){
   const ssec = secs.find(s => s.title.includes("ابدأ من هنا"));
   const hsec = secs.find(s => s.title.includes("تلميحات"));
   const hints = hsec ? parseQuestions(hsec.lines) : [];
+  const asec = secs.find(s => s.title.includes("الإجابات"));
+  const answers = asec ? parseQuestions(asec.lines) : [];
   d.notes = d.notes || {};
   const notes = d.notes;
   const scenarioText = scenario ? scenario.lines.join(" ").trim() : d.description;
@@ -549,7 +552,8 @@ function renderInvestigation(c, d){
     ${ssec ? `<div class="card mt"><h3>Start here</h3><div class="ar">${mdBlock(ssec.lines)}</div></div>` : ""}
     ${qs.length ? `<div class="section-title">Questions</div>${qs.map((q,i)=>`
       <div class="q"><div class="qt ar"><span class="qn">${i+1}.</span>${q.split("\n").map(mdInline).join("<br>")}</div>
-      <textarea data-k="q${i+1}" placeholder="Your answer..." dir="auto">${esc(notes["q"+(i+1)]||"")}</textarea></div>`).join("")}` : ""}
+      <textarea data-k="q${i+1}" placeholder="Your answer..." dir="auto">${esc(notes["q"+(i+1)]||"")}</textarea>
+      ${answers[i] ? `<div class="hint ar"><button data-a="${i}">Show answer</button><div class="ans" hidden>${mdInline(answers[i])}</div></div>` : ""}</div>`).join("")}` : ""}
     ${hints.length ? `<div class="section-title">Hints</div><div class="card">${hints.map((h,i)=>`<div class="hint ar"><button data-h="${i}">Show hint ${i+1}</button><div hidden>${mdInline(h)}</div></div>`).join("")}</div>` : ""}
     <div class="section-title">Triage decision</div>
     <div class="grid two">
